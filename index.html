@@ -3,676 +3,625 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GabsHub | GABSBOY</title>
+<title>GabsHub - GABSBOY</title>
 
 <style>
-:root {
-  --blue: #1684ff;
-  --light-blue: #70c4ff;
-  --navy: #030817;
-  --white: #f5f9ff;
+:root{
+  --blue:#1684ff;
+  --cyan:#70c4ff;
+  --navy:#020817;
+  --white:#f5f9ff;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#020615;
+  color:var(--white);
+  min-height:100vh;
+  overflow:hidden;
 }
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: #020615;
-  color: var(--white);
-  min-height: 100vh;
-  overflow: hidden;
+button{font-family:inherit}
+
+/* FOND */
+
+#stars,#stars2{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
 }
 
-button {
-  font-family: inherit;
+.star{
+  position:absolute;
+  background:#fff;
+  border-radius:50%;
+  animation:twinkle 3s infinite alternate;
 }
 
-/* FOND ÉTOILÉ */
-
-#stars, #stars2 {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
+@keyframes twinkle{
+  from{opacity:.15;transform:scale(.7)}
+  to{opacity:.9;transform:scale(1.3)}
 }
 
-.star {
-  position: absolute;
-  background: white;
-  border-radius: 50%;
-  opacity: .5;
-  animation: twinkle 3s infinite alternate;
+.blue-glow{
+  position:fixed;
+  width:700px;
+  height:700px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(0,70,200,.22),transparent 70%);
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
 }
 
-@keyframes twinkle {
-  from { opacity: .15; transform: scale(.7); }
-  to { opacity: .9; transform: scale(1.3); }
-}
-
-.blue-glow {
-  position: fixed;
-  width: 650px;
-  height: 650px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(0,70,200,.18), transparent 70%);
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
+.cursor-glow{
+  position:fixed;
+  width:180px;
+  height:180px;
+  background:radial-gradient(circle,rgba(0,120,255,.12),transparent 70%);
+  pointer-events:none;
+  z-index:1;
+  transform:translate(-50%,-50%);
 }
 
 /* SIGNATURE */
 
-.signature {
-  position: fixed;
-  top: 20px;
-  left: 20px;
-  width: 110px;
-  height: auto;
-  max-height: 85px;
-  object-fit: contain;
-  z-index: 50;
-  filter: drop-shadow(0 0 12px rgba(30,144,255,.55));
+.signature{
+  position:fixed;
+  top:18px;
+  left:18px;
+  width:110px;
+  max-height:90px;
+  object-fit:contain;
+  z-index:100;
+  filter:drop-shadow(0 0 12px rgba(30,144,255,.6));
 }
 
 /* INTRO */
 
-#intro {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  transition: opacity .8s, visibility .8s;
+#intro{
+  position:fixed;
+  inset:0;
+  z-index:10;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  transition:opacity .8s,visibility .8s;
 }
 
-#intro.hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+#intro.hidden{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
 }
 
-.intro-text {
-  position: absolute;
-  bottom: 12%;
-  text-align: center;
-  color: #a9d8ff;
-  letter-spacing: 3px;
-  font-size: 13px;
-  animation: pulse 2s infinite;
+.intro-text{
+  position:absolute;
+  bottom:12%;
+  text-align:center;
+  color:#a9d8ff;
+  letter-spacing:3px;
+  font-size:13px;
+  animation:pulse 2s infinite;
 }
 
-@keyframes pulse {
-  0%,100% { opacity: .45; }
-  50% { opacity: 1; }
+@keyframes pulse{
+  0%,100%{opacity:.45}
+  50%{opacity:1}
 }
 
 /* LAPTOP */
 
-.laptop {
-  cursor: pointer;
-  position: relative;
-  width: min(65vw, 560px);
-  perspective: 1000px;
-  animation: laptopFloat 4s ease-in-out infinite;
+.laptop{
+  cursor:pointer;
+  position:relative;
+  width:min(65vw,560px);
+  perspective:1000px;
+  animation:laptopFloat 4s ease-in-out infinite;
 }
 
-@keyframes laptopFloat {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
+@keyframes laptopFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
 }
 
-.screen {
-  background: linear-gradient(145deg, #101d35, #020611);
-  border: 3px solid #71839c;
-  border-radius: 15px 15px 5px 5px;
-  height: 330px;
-  padding: 12px;
-  box-shadow: 0 0 50px rgba(0,110,255,.3);
-  overflow: hidden;
+.screen{
+  background:linear-gradient(145deg,#101d35,#020611);
+  border:3px solid #71839c;
+  border-radius:15px 15px 5px 5px;
+  height:330px;
+  padding:12px;
+  box-shadow:0 0 50px rgba(0,110,255,.3);
+  overflow:hidden;
 }
 
-.screen-inner {
-  height: 100%;
-  border-radius: 7px;
+.screen-inner{
+  height:100%;
+  border-radius:7px;
   background:
-    radial-gradient(circle at 50% 40%, rgba(0,120,255,.25), transparent 60%),
+    radial-gradient(circle at 50% 40%,rgba(0,120,255,.25),transparent 60%),
     #020817;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
 }
 
-.screen-logo {
-  color: white;
-  font-size: 38px;
-  font-weight: 900;
-  letter-spacing: 6px;
-  text-shadow: 0 0 25px #1684ff;
+.screen-logo{
+  color:white;
+  font-size:38px;
+  font-weight:900;
+  letter-spacing:6px;
+  text-shadow:0 0 25px #1684ff;
 }
 
-.screen-sub {
-  margin-top: 12px;
-  font-size: 12px;
-  color: #77bfff;
-  letter-spacing: 4px;
+.screen-sub{
+  margin-top:12px;
+  font-size:12px;
+  color:#77bfff;
+  letter-spacing:4px;
 }
 
-.laptop-base {
-  height: 18px;
-  background: linear-gradient(90deg, #556780, #c1ccda, #64768d);
-  border-radius: 2px 2px 18px 18px;
-  margin: 0 -35px;
-  position: relative;
+.laptop-base{
+  height:18px;
+  background:linear-gradient(90deg,#556780,#c1ccda,#64768d);
+  border-radius:2px 2px 18px 18px;
+  margin:0 -35px;
+  position:relative;
 }
 
-.laptop-base:after {
-  content: "";
-  position: absolute;
-  width: 100px;
-  height: 5px;
-  background: #687b91;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  border-radius: 0 0 8px 8px;
+.laptop-base:after{
+  content:"";
+  position:absolute;
+  width:100px;
+  height:5px;
+  background:#687b91;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  border-radius:0 0 8px 8px;
 }
 
 /* SITE */
 
-#site {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .8s;
-  z-index: 5;
+#site{
+  position:fixed;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .8s;
+  z-index:5;
 }
 
-#site.visible {
-  opacity: 1;
-  visibility: visible;
+#site.visible{
+  opacity:1;
+  visibility:visible;
 }
 
-/* HEADER */
-
-.header {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  padding: 25px 35px;
-  position: relative;
-  z-index: 20;
+.header{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  padding:25px 35px;
+  position:relative;
+  z-index:20;
 }
 
-.close {
-  background: rgba(255,255,255,.04);
-  color: #dceaff;
-  border: 1px solid rgba(100,180,255,.3);
-  padding: 10px 18px;
-  border-radius: 30px;
-  cursor: pointer;
-  transition: .3s;
+.close{
+  background:rgba(255,255,255,.04);
+  color:#dceaff;
+  border:1px solid rgba(100,180,255,.3);
+  padding:10px 18px;
+  border-radius:30px;
+  cursor:pointer;
+  transition:.3s;
 }
 
-.close:hover {
-  background: #1684ff;
-  box-shadow: 0 0 20px #1684ff;
+.close:hover{
+  background:#1684ff;
+  box-shadow:0 0 20px #1684ff;
 }
 
 /* PAGES */
 
-.viewport {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  padding: 10px 50px 60px;
+.viewport{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  padding:10px 50px 60px;
 }
 
-.pages {
-  width: 100%;
-  max-width: 1150px;
-  height: 100%;
-  position: relative;
+.pages{
+  width:100%;
+  max-width:1150px;
+  height:100%;
+  position:relative;
 }
 
-.page {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  opacity: 0;
-  transform: translateX(60px);
-  pointer-events: none;
-  transition: .55s ease;
+.page{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  opacity:0;
+  transform:translateX(60px);
+  pointer-events:none;
+  transition:.55s ease;
 }
 
-.page.active {
-  opacity: 1;
-  transform: translateX(0);
-  pointer-events: auto;
+.page.active{
+  opacity:1;
+  transform:translateX(0);
+  pointer-events:auto;
 }
 
-.page-title {
-  font-size: clamp(30px, 5vw, 55px);
-  font-weight: 900;
-  text-align: center;
-  margin-bottom: 15px;
-  letter-spacing: -1px;
+.page-title{
+  font-size:clamp(30px,5vw,55px);
+  font-weight:900;
+  text-align:center;
+  margin-bottom:15px;
+  letter-spacing:-1px;
 }
 
-.page-title span {
-  color: var(--blue);
-  text-shadow: 0 0 25px rgba(22,132,255,.35);
+.page-title span{
+  color:var(--blue);
+  text-shadow:0 0 25px rgba(22,132,255,.35);
 }
 
-.subtitle {
-  color: #9cb8d8;
-  text-align: center;
-  max-width: 700px;
-  line-height: 1.8;
-  margin-bottom: 35px;
+.subtitle{
+  color:#9cb8d8;
+  text-align:center;
+  max-width:700px;
+  line-height:1.8;
+  margin-bottom:35px;
 }
 
 /* ACCUEIL */
 
-.welcome {
-  text-align: center;
-  max-width: 750px;
+.welcome{
+  text-align:center;
+  max-width:750px;
 }
 
-.welcome p {
-  line-height: 2;
-  color: #c1d5ed;
-  font-size: 17px;
+.welcome p{
+  line-height:2;
+  color:#c1d5ed;
+  font-size:17px;
 }
 
-.welcome .big {
-  font-size: 20px;
-  margin-bottom: 25px;
+.welcome .big{
+  font-size:20px;
+  margin-bottom:25px;
 }
 
-.welcome h1 {
-  font-size: clamp(35px, 6vw, 70px);
-  font-weight: 900;
-  margin-bottom: 25px;
+.welcome h1{
+  font-size:clamp(35px,6vw,70px);
+  font-weight:900;
+  margin-bottom:25px;
 }
 
-.welcome h1 span {
-  color: #1684ff;
-  text-shadow: 0 0 30px #1684ff55;
+.welcome h1 span{
+  color:#1684ff;
+  text-shadow:0 0 30px #1684ff55;
 }
 
 /* VIDÉOS */
 
-.video-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0,1fr));
-  gap: 18px;
-  width: 100%;
+.video-grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:18px;
+  width:100%;
 }
 
-.video-card {
-  background: rgba(12,25,48,.65);
-  border: 1px solid rgba(90,160,255,.2);
-  border-radius: 18px;
-  overflow: hidden;
-  cursor: pointer;
-  transition: .3s;
+.video-card{
+  background:rgba(12,25,48,.65);
+  border:1px solid rgba(90,160,255,.2);
+  border-radius:18px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:.3s;
 }
 
-.video-card:hover {
-  transform: translateY(-8px);
-  border-color: #1684ff;
-  box-shadow: 0 0 25px rgba(22,132,255,.15);
+.video-card:hover{
+  transform:translateY(-8px);
+  border-color:#1684ff;
+  box-shadow:0 0 25px rgba(22,132,255,.15);
 }
 
-.video-card img {
-  width: 100%;
-  aspect-ratio: 16/9;
-  object-fit: cover;
-  display: block;
+.video-card img{
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  display:block;
 }
 
-.video-card h3 {
-  font-size: 13px;
-  padding: 13px;
-  line-height: 1.5;
+.video-card h3{
+  font-size:13px;
+  padding:13px;
+  line-height:1.5;
 }
 
-/* DÉTAIL VIDÉO */
-
-.video-detail {
-  display: none;
-  width: 100%;
-  max-width: 850px;
-  background: rgba(4,13,30,.9);
-  border: 1px solid rgba(90,160,255,.3);
-  padding: 20px;
-  border-radius: 22px;
+.video-detail{
+  display:none;
+  width:100%;
+  max-width:850px;
+  background:rgba(4,13,30,.9);
+  border:1px solid rgba(90,160,255,.3);
+  padding:20px;
+  border-radius:22px;
+  max-height:75vh;
+  overflow:auto;
 }
 
-.video-detail.show {
-  display: block;
+.video-detail.show{display:block}
+
+.video-detail iframe{
+  width:100%;
+  aspect-ratio:16/9;
+  border:0;
+  border-radius:12px;
 }
 
-.video-detail iframe {
-  width: 100%;
-  aspect-ratio: 16/9;
-  border: 0;
-  border-radius: 12px;
+.video-detail h2{margin-top:15px}
+
+.video-detail p{
+  color:#b6cbe4;
+  line-height:1.7;
+  margin-top:10px;
 }
 
-.video-detail h2 {
-  margin-top: 15px;
+.back-btn{
+  margin-top:15px;
+  padding:10px 18px;
+  background:transparent;
+  border:1px solid #1684ff;
+  color:white;
+  border-radius:25px;
+  cursor:pointer;
 }
 
-.video-detail p {
-  color: #b6cbe4;
-  line-height: 1.7;
-  margin-top: 10px;
-}
-
-.back-btn {
-  margin-top: 15px;
-  padding: 10px 18px;
-  background: transparent;
-  border: 1px solid #1684ff;
-  color: white;
-  border-radius: 25px;
-  cursor: pointer;
-}
-
-.back-btn:hover {
-  background: #1684ff;
-}
+.back-btn:hover{background:#1684ff}
 
 /* RÉSEAUX */
 
-.social-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 22px;
-  max-width: 800px;
+.social-grid{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:22px;
+  max-width:800px;
 }
 
-.social {
-  text-decoration: none;
-  color: white;
-  border: 1px solid rgba(80,160,255,.3);
-  background: rgba(10,25,50,.6);
-  padding: 22px 30px;
-  border-radius: 18px;
-  transition: .3s;
-  min-width: 150px;
-  text-align: center;
+.social{
+  text-decoration:none;
+  color:white;
+  border:1px solid rgba(80,160,255,.3);
+  background:rgba(10,25,50,.6);
+  padding:22px 30px;
+  border-radius:18px;
+  transition:.3s;
+  min-width:150px;
+  text-align:center;
 }
 
-.social:hover {
-  border-color: #1684ff;
-  transform: translateY(-5px);
-  box-shadow: 0 0 20px #1684ff33;
+.social:hover{
+  border-color:#1684ff;
+  transform:translateY(-5px);
+  box-shadow:0 0 20px #1684ff33;
 }
 
-.social svg {
-  width: 32px;
-  height: 32px;
-  display: block;
-  margin: 0 auto 12px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
+.social svg{
+  width:32px;
+  height:32px;
+  display:block;
+  margin:0 auto 12px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
 }
 
-.social span {
-  font-weight: 700;
+.social span{font-weight:700}
+
+/* TEXTES */
+
+.text-box{
+  max-width:800px;
+  padding:35px;
+  background:rgba(10,25,50,.65);
+  border:1px solid rgba(90,160,255,.2);
+  border-radius:25px;
+  box-shadow:0 0 35px rgba(0,70,200,.05);
+  max-height:70vh;
+  overflow:auto;
 }
 
-/* À PROPOS ET HISTOIRE */
-
-.text-box {
-  max-width: 800px;
-  padding: 35px;
-  background: rgba(10,25,50,.65);
-  border: 1px solid rgba(90,160,255,.2);
-  border-radius: 25px;
-  box-shadow: 0 0 35px rgba(0,70,200,.05);
+.text-box p{
+  color:#c5d8ee;
+  line-height:2;
+  font-size:17px;
 }
 
-.text-box p {
-  color: #c5d8ee;
-  line-height: 2;
-  font-size: 17px;
-}
+.text-box p+p{margin-top:18px}
 
-.text-box p + p {
-  margin-top: 18px;
-}
-
-.highlight {
-  color: #72baff;
-}
+.highlight{color:#72baff}
 
 /* NAVIGATION */
 
-.navigation {
-  position: fixed;
-  bottom: 35px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  z-index: 30;
+.navigation{
+  position:fixed;
+  bottom:35px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:18px;
+  z-index:30;
 }
 
-.nav-btn {
-  background: rgba(5,20,45,.8);
-  color: white;
-  border: 1px solid rgba(80,160,255,.4);
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  cursor: pointer;
-  transition: .3s;
-  font-size: 18px;
+.nav-btn{
+  background:rgba(5,20,45,.8);
+  color:white;
+  border:1px solid rgba(80,160,255,.4);
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  cursor:pointer;
+  transition:.3s;
+  font-size:18px;
 }
 
-.nav-btn:hover {
-  background: #1684ff;
-  box-shadow: 0 0 15px #1684ff;
+.nav-btn:hover{
+  background:#1684ff;
+  box-shadow:0 0 15px #1684ff;
 }
 
-.dots {
-  display: flex;
-  gap: 10px;
+.dots{display:flex;gap:10px}
+
+.dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  border:0;
+  background:#40526b;
+  cursor:pointer;
+  transition:.3s;
 }
 
-.dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  border: 0;
-  background: #40526b;
-  cursor: pointer;
-  transition: .3s;
-}
-
-.dot.active {
-  background: #1684ff;
-  box-shadow: 0 0 12px #1684ff;
-  transform: scale(1.3);
+.dot.active{
+  background:#1684ff;
+  box-shadow:0 0 12px #1684ff;
+  transform:scale(1.3);
 }
 
 /* FOOTER */
 
-.footer {
-  position: fixed;
-  bottom: 12px;
-  right: 20px;
-  font-size: 10px;
-  color: #5e7897;
-  letter-spacing: 1px;
-  z-index: 20;
+.footer{
+  position:fixed;
+  bottom:12px;
+  right:20px;
+  font-size:10px;
+  color:#5e7897;
+  letter-spacing:1px;
+  z-index:20;
 }
 
-/* CURSEUR */
+/* ADMIN DÉMO */
 
-.cursor-glow {
-  position: fixed;
-  width: 180px;
-  height: 180px;
-  background: radial-gradient(circle, rgba(0,120,255,.10), transparent 70%);
-  pointer-events: none;
-  z-index: 1;
-  transform: translate(-50%,-50%);
+.admin{
+  position:fixed;
+  top:80px;
+  right:20px;
+  z-index:100;
+  background:#061225;
+  border:1px solid #1684ff;
+  border-radius:15px;
+  padding:20px;
+  width:250px;
+  display:none;
 }
 
-/* ADMIN DEMO */
+.admin.open{display:block}
 
-.admin {
-  position: fixed;
-  top: 80px;
-  right: 20px;
-  z-index: 100;
-  background: #061225;
-  border: 1px solid #1684ff;
-  border-radius: 15px;
-  padding: 20px;
-  width: 250px;
-  display: none;
+.admin input{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  background:#0a1930;
+  color:white;
+  border:1px solid #345;
+  border-radius:8px;
 }
 
-.admin.open {
-  display: block;
+.admin button{
+  background:#1684ff;
+  border:0;
+  padding:10px;
+  color:white;
+  border-radius:8px;
+  cursor:pointer;
 }
 
-.admin input {
-  width: 100%;
-  padding: 10px;
-  margin: 10px 0;
-  background: #0a1930;
-  color: white;
-  border: 1px solid #345;
-  border-radius: 8px;
-}
-
-.admin button {
-  background: #1684ff;
-  border: 0;
-  padding: 10px;
-  color: white;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.admin small {
-  display: block;
-  margin-top: 10px;
-  color: #8299b6;
-  line-height: 1.5;
+.admin small{
+  display:block;
+  margin-top:10px;
+  color:#8299b6;
+  line-height:1.5;
 }
 
 /* RESPONSIVE */
 
-@media(max-width:900px) {
-  .video-grid {
-    grid-template-columns: repeat(2, minmax(0,1fr));
-    max-height: 65vh;
-    overflow-y: auto;
+@media(max-width:900px){
+  .video-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    max-height:65vh;
+    overflow-y:auto;
   }
 
-  .viewport {
-    padding: 10px 20px 70px;
-  }
+  .viewport{padding:10px 20px 70px}
 
-  .screen {
-    height: 240px;
-  }
+  .screen{height:240px}
 
-  .laptop {
-    width: min(85vw, 500px);
-  }
+  .laptop{width:min(85vw,500px)}
 }
 
-@media(max-width:600px) {
-  .signature {
-    width: 85px;
-    top: 12px;
-    left: 12px;
+@media(max-width:600px){
+  .signature{
+    width:85px;
+    top:12px;
+    left:12px;
   }
 
-  .header {
-    padding: 15px;
+  .header{padding:15px}
+
+  .screen{height:200px}
+
+  .screen-logo{
+    font-size:25px;
+    letter-spacing:3px;
   }
 
-  .screen {
-    height: 200px;
+  .laptop-base{margin:0 -15px}
+
+  .video-grid{
+    grid-template-columns:1fr;
+    max-height:55vh;
   }
 
-  .screen-logo {
-    font-size: 25px;
-    letter-spacing: 3px;
+  .video-card{
+    display:flex;
+    align-items:center;
   }
 
-  .laptop-base {
-    margin: 0 -15px;
+  .video-card img{width:40%}
+
+  .video-card h3{font-size:12px}
+
+  .text-box{padding:22px}
+
+  .text-box p{font-size:15px}
+
+  .social{
+    min-width:120px;
+    padding:18px;
   }
 
-  .video-grid {
-    grid-template-columns: 1fr;
-    max-height: 55vh;
-  }
+  .navigation{bottom:40px}
 
-  .video-card {
-    display: flex;
-    align-items: center;
-  }
-
-  .video-card img {
-    width: 40%;
-  }
-
-  .video-card h3 {
-    font-size: 12px;
-  }
-
-  .text-box {
-    padding: 22px;
-    max-height: 65vh;
-    overflow-y: auto;
-  }
-
-  .text-box p {
-    font-size: 15px;
-  }
-
-  .social {
-    min-width: 120px;
-    padding: 18px;
-  }
-
-  .navigation {
-    bottom: 40px;
-  }
-
-  .footer {
-    font-size: 9px;
-    bottom: 8px;
+  .footer{
+    font-size:9px;
+    bottom:8px;
   }
 }
 </style>
@@ -680,7 +629,7 @@ button {
 
 <body>
 
-<!-- ÉTOILES -->
+<!-- FOND -->
 <div id="stars"></div>
 <div id="stars2"></div>
 <div class="blue-glow"></div>
@@ -688,11 +637,12 @@ button {
 
 <!-- SIGNATURE -->
 <img class="signature"
-src="Logo GABSBOY bleu néon avec clap de cinéma.png"
+src="signature.png"
 alt="Signature GABSBOY">
 
-<!-- INTRO LAPTOP -->
+<!-- INTRO -->
 <div id="intro">
+
   <div class="laptop" onclick="openSite()">
     <div class="screen">
       <div class="screen-inner">
@@ -706,6 +656,7 @@ alt="Signature GABSBOY">
   <div class="intro-text">
     CLIQUE SUR L'ORDINATEUR POUR ENTRER
   </div>
+
 </div>
 
 <!-- SITE -->
@@ -718,71 +669,94 @@ alt="Signature GABSBOY">
   <main class="viewport">
     <div class="pages">
 
-      <!-- PAGE 1 : ACCUEIL -->
+      <!-- ACCUEIL -->
       <section class="page active" id="page0">
+
         <div class="welcome">
+
           <h1>Bienvenue sur <span>GabsHub</span></h1>
+
           <p class="big">Salut, moi c'est GABSBOY.</p>
+
           <p>
             Je crée des vidéos, je partage mon univers et je développe
             mes projets autour de la vidéo, du gaming et de la création numérique.
           </p>
+
           <p style="margin-top:20px">
             Bienvenue dans mon univers.
           </p>
+
         </div>
+
       </section>
 
-      <!-- PAGE 2 : VIDÉOS -->
+      <!-- VIDÉOS -->
       <section class="page" id="page1">
+
         <h1 class="page-title">Mes <span>vidéos</span></h1>
-        <p class="subtitle">Découvre mes créations sur YouTube.</p>
+
+        <p class="subtitle">
+          Découvre mes créations sur YouTube.
+        </p>
 
         <div class="video-grid" id="videoGrid">
 
           <div class="video-card" onclick="showVideo(0)">
-            <img src="https://img.youtube.com/vi/3dJmJ6ZpDJY/hqdefault.jpg">
+            <img src="https://img.youtube.com/vi/3dJmJ6ZpDJY/hqdefault.jpg" alt="Miniature vidéo 1">
             <h3>Créer une super miniature sur CapCut gratuitement !</h3>
           </div>
 
           <div class="video-card" onclick="showVideo(1)">
-            <img src="https://img.youtube.com/vi/L4Dv8yQX_rQ/hqdefault.jpg">
+            <img src="https://img.youtube.com/vi/L4Dv8yQX_rQ/hqdefault.jpg" alt="Miniature vidéo 2">
             <h3>Comment faire un texte stylé sur CapCut ?</h3>
           </div>
 
           <div class="video-card" onclick="showVideo(2)">
-            <img src="https://img.youtube.com/vi/B1J_7ZO5zVI/hqdefault.jpg">
+            <img src="https://img.youtube.com/vi/B1J_7ZO5zVI/hqdefault.jpg" alt="Miniature vidéo 3">
             <h3>J'ai monté une vidéo en 1 min, 10 min et 1 heure !</h3>
           </div>
 
           <div class="video-card" onclick="showVideo(3)">
-            <img src="https://img.youtube.com/vi/XBOy5qpllzo/hqdefault.jpg">
+            <img src="https://img.youtube.com/vi/XBOy5qpllzo/hqdefault.jpg" alt="Miniature vidéo 4">
             <h3>Je les ai retrouvés…</h3>
           </div>
 
           <div class="video-card" onclick="showVideo(4)">
-            <img src="https://img.youtube.com/vi/0svkVOf2Z34/hqdefault.jpg">
+            <img src="https://img.youtube.com/vi/0svkVOf2Z34/hqdefault.jpg" alt="Miniature vidéo 5">
             <h3>Découverte de la saison !!!</h3>
           </div>
 
         </div>
 
         <div class="video-detail" id="videoDetail">
+
           <iframe id="videoFrame" allowfullscreen></iframe>
+
           <h2 id="videoTitle"></h2>
+
           <p id="videoDescription"></p>
-          <button class="back-btn" onclick="hideVideo()">← Retour aux vidéos</button>
+
+          <button class="back-btn" onclick="hideVideo()">
+            ← Retour aux vidéos
+          </button>
+
         </div>
+
       </section>
 
-      <!-- PAGE 3 : RÉSEAUX -->
+      <!-- RÉSEAUX -->
       <section class="page" id="page2">
+
         <h1 class="page-title">Mes <span>réseaux</span></h1>
-        <p class="subtitle">Retrouve-moi sur mes différentes plateformes.</p>
+
+        <p class="subtitle">
+          Retrouve-moi sur mes différentes plateformes.
+        </p>
 
         <div class="social-grid">
 
-          <a class="social" href="https://www.youtube.com/@GABSBOYofficiel" target="_blank">
+          <a class="social" href="https://www.youtube.com/@GABSBOYofficiel" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24">
               <rect x="3" y="5" width="18" height="14" rx="4"></rect>
               <path d="M10 9l5 3-5 3z"></path>
@@ -790,7 +764,7 @@ alt="Signature GABSBOY">
             <span>YouTube</span>
           </a>
 
-          <a class="social" href="https://www.twitch.tv/gabsboyofficiel_twitch" target="_blank">
+          <a class="social" href="https://www.twitch.tv/gabsboyofficiel_twitch" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24">
               <path d="M4 3h17v13l-5 5h-4l-3 3v-3H4z"></path>
               <path d="M10 8v5M15 8v5"></path>
@@ -798,7 +772,7 @@ alt="Signature GABSBOY">
             <span>Twitch</span>
           </a>
 
-          <a class="social" href="https://www.tiktok.com/" target="_blank">
+          <a class="social" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24">
               <path d="M15 3v11a4 4 0 1 1-4-4"></path>
               <path d="M15 3c1 3 3 4 6 4"></path>
@@ -806,7 +780,7 @@ alt="Signature GABSBOY">
             <span>TikTok</span>
           </a>
 
-          <a class="social" href="https://discord.com/" target="_blank">
+          <a class="social" href="https://discord.com/" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24">
               <path d="M7 5c3-2 7-2 10 0l3 13-4-2-2 2H10l-2-2-4 2z"></path>
               <circle cx="9" cy="11" r="1"></circle>
@@ -816,14 +790,20 @@ alt="Signature GABSBOY">
           </a>
 
         </div>
+
       </section>
 
-      <!-- PAGE 4 : À PROPOS -->
+      <!-- À PROPOS -->
       <section class="page" id="page3">
+
         <h1 class="page-title">À <span>propos</span></h1>
-        <p class="subtitle">Quelques mots sur mon univers.</p>
+
+        <p class="subtitle">
+          Quelques mots sur mon univers.
+        </p>
 
         <div class="text-box">
+
           <p>
             Je suis un créateur passionné par la vidéo, le gaming
             et la création numérique. J'aime imaginer des projets,
@@ -841,15 +821,22 @@ alt="Signature GABSBOY">
             Mon objectif est de progresser, d'apprendre de nouvelles choses
             et de créer des projets de plus en plus ambitieux.
           </p>
+
         </div>
+
       </section>
 
-      <!-- PAGE 5 : MON HISTOIRE -->
+      <!-- HISTOIRE -->
       <section class="page" id="page4">
+
         <h1 class="page-title">Mon <span>histoire</span></h1>
-        <p class="subtitle">Comment tout a commencé.</p>
+
+        <p class="subtitle">
+          Comment tout a commencé.
+        </p>
 
         <div class="text-box">
+
           <p>
             Tout a commencé en sixième. À cette époque, un de mes meilleurs
             potes avait créé sa propre chaîne YouTube. Il faisait ses vidéos,
@@ -875,7 +862,9 @@ alt="Signature GABSBOY">
             mon univers avec <span class="highlight">GABSBOY</span>.
             Et ce n'est que le début.
           </p>
+
         </div>
+
       </section>
 
     </div>
@@ -883,17 +872,23 @@ alt="Signature GABSBOY">
 
   <!-- NAVIGATION -->
   <div class="navigation">
-    <button class="nav-btn" onclick="prevPage()">‹</button>
+
+    <button class="nav-btn" onclick="prevPage()" aria-label="Page précédente">
+      ‹
+    </button>
 
     <div class="dots">
-      <button class="dot active" onclick="goPage(0)"></button>
-      <button class="dot" onclick="goPage(1)"></button>
-      <button class="dot" onclick="goPage(2)"></button>
-      <button class="dot" onclick="goPage(3)"></button>
-      <button class="dot" onclick="goPage(4)"></button>
+      <button class="dot active" onclick="goPage(0)" aria-label="Accueil"></button>
+      <button class="dot" onclick="goPage(1)" aria-label="Vidéos"></button>
+      <button class="dot" onclick="goPage(2)" aria-label="Réseaux"></button>
+      <button class="dot" onclick="goPage(3)" aria-label="À propos"></button>
+      <button class="dot" onclick="goPage(4)" aria-label="Histoire"></button>
     </div>
 
-    <button class="nav-btn" onclick="nextPage()">›</button>
+    <button class="nav-btn" onclick="nextPage()" aria-label="Page suivante">
+      ›
+    </button>
+
   </div>
 
   <footer class="footer">
@@ -904,176 +899,219 @@ alt="Signature GABSBOY">
 
 <!-- ADMIN DEMO -->
 <div class="admin" id="admin">
+
   <h3>GabsHub Admin</h3>
+
   <input id="adminPassword" type="password" placeholder="Mot de passe">
+
   <button onclick="adminLogin()">Connexion</button>
+
   <small>
     Démonstration locale. Ce panneau n'est pas sécurisé
     et ne constitue pas un véritable espace d'administration.
   </small>
+
 </div>
 
 <script>
 
 /* ÉTOILES */
 
-function createStars(container, count) {
-  const box = document.getElementById(container);
+function createStars(container,count){
 
-  for(let i = 0; i < count; i++) {
-    const star = document.createElement("div");
-    star.className = "star";
+  const box=document.getElementById(container);
 
-    const size = Math.random() * 2.5 + 1;
+  for(let i=0;i<count;i++){
 
-    star.style.width = size + "px";
-    star.style.height = size + "px";
-    star.style.left = Math.random() * 100 + "%";
-    star.style.top = Math.random() * 100 + "%";
-    star.style.animationDelay = Math.random() * 4 + "s";
-    star.style.animationDuration = (2 + Math.random() * 4) + "s";
+    const star=document.createElement("div");
+    star.className="star";
+
+    const size=Math.random()*2.5+1;
+
+    star.style.width=size+"px";
+    star.style.height=size+"px";
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+    star.style.animationDelay=Math.random()*4+"s";
+    star.style.animationDuration=(2+Math.random()*4)+"s";
 
     box.appendChild(star);
+
   }
+
 }
 
-createStars("stars", 110);
-createStars("stars2", 40);
+createStars("stars",110);
+createStars("stars2",40);
 
 /* CURSEUR */
 
-const glow = document.getElementById("cursorGlow");
+const glow=document.getElementById("cursorGlow");
 
-document.addEventListener("mousemove", e => {
-  glow.style.left = e.clientX + "px";
-  glow.style.top = e.clientY + "px";
+document.addEventListener("mousemove",e=>{
+  glow.style.left=e.clientX+"px";
+  glow.style.top=e.clientY+"px";
 });
 
 /* OUVERTURE */
 
-function openSite() {
+function openSite(){
+
   document.getElementById("intro").classList.add("hidden");
   document.getElementById("site").classList.add("visible");
+
   goPage(0);
+
 }
 
-function closeSite() {
+function closeSite(){
+
   document.getElementById("site").classList.remove("visible");
   document.getElementById("intro").classList.remove("hidden");
+
   hideVideo();
+
 }
 
 /* NAVIGATION */
 
-let currentPage = 0;
-const totalPages = 5;
+let currentPage=0;
+const totalPages=5;
 
-function goPage(index) {
-  currentPage = Math.max(0, Math.min(totalPages - 1, index));
+function goPage(index){
 
-  document.querySelectorAll(".page").forEach((page, i) => {
-    page.classList.toggle("active", i === currentPage);
+  currentPage=Math.max(0,Math.min(totalPages-1,index));
+
+  document.querySelectorAll(".page").forEach((page,i)=>{
+    page.classList.toggle("active",i===currentPage);
   });
 
-  document.querySelectorAll(".dot").forEach((dot, i) => {
-    dot.classList.toggle("active", i === currentPage);
+  document.querySelectorAll(".dot").forEach((dot,i)=>{
+    dot.classList.toggle("active",i===currentPage);
   });
 
   hideVideo();
+
 }
 
-function nextPage() {
-  goPage(currentPage + 1);
+function nextPage(){
+  goPage(currentPage+1);
 }
 
-function prevPage() {
-  goPage(currentPage - 1);
+function prevPage(){
+  goPage(currentPage-1);
 }
 
 /* CLAVIER */
 
-document.addEventListener("keydown", e => {
-  if(document.getElementById("site").classList.contains("visible")) {
-    if(e.key === "ArrowRight") nextPage();
-    if(e.key === "ArrowLeft") prevPage();
+document.addEventListener("keydown",e=>{
+
+  if(document.getElementById("site").classList.contains("visible")){
+
+    if(e.key==="ArrowRight") nextPage();
+    if(e.key==="ArrowLeft") prevPage();
+
   }
+
 });
 
 /* VIDÉOS */
 
-const videos = [
+const videos=[
+
   {
-    id: "3dJmJ6ZpDJY",
-    title: "Créer une super miniature sur CapCut gratuitement !",
-    description: "Découvre comment créer une miniature avec CapCut. Le montage de cette vidéo a été réalisé par un autre monteur."
+    id:"3dJmJ6ZpDJY",
+    title:"Créer une super miniature sur CapCut gratuitement !",
+    description:"Découvre comment créer une miniature avec CapCut. Le montage de cette vidéo a été réalisé par un autre monteur."
   },
+
   {
-    id: "L4Dv8yQX_rQ",
-    title: "Comment faire un texte stylé sur CapCut ?",
-    description: "Une vidéo pour découvrir comment créer un texte stylé sur CapCut."
+    id:"L4Dv8yQX_rQ",
+    title:"Comment faire un texte stylé sur CapCut ?",
+    description:"Une vidéo pour découvrir comment créer un texte stylé sur CapCut."
   },
+
   {
-    id: "B1J_7ZO5zVI",
-    title: "J'ai monté une vidéo en 1 min, 10 min et 1 heure !",
-    description: "Trois durées, trois expériences de montage et un défi créatif."
+    id:"B1J_7ZO5zVI",
+    title:"J'ai monté une vidéo en 1 min, 10 min et 1 heure !",
+    description:"Trois durées, trois expériences de montage et un défi créatif."
   },
+
   {
-    id: "XBOy5qpllzo",
-    title: "Je les ai retrouvés…",
-    description: "Découvre cette vidéo sur ma chaîne YouTube."
+    id:"XBOy5qpllzo",
+    title:"Je les ai retrouvés…",
+    description:"Découvre cette vidéo sur ma chaîne YouTube."
   },
+
   {
-    id: "0svkVOf2Z34",
-    title: "Découverte de la saison !!!",
-    description: "Une découverte de la saison dans cette vidéo."
+    id:"0svkVOf2Z34",
+    title:"Découverte de la saison !!!",
+    description:"Une découverte de la saison dans cette vidéo."
   }
+
 ];
 
-function showVideo(index) {
-  const video = videos[index];
+function showVideo(index){
 
-  document.getElementById("videoGrid").style.display = "none";
+  const video=videos[index];
 
-  const detail = document.getElementById("videoDetail");
+  document.getElementById("videoGrid").style.display="none";
+
+  const detail=document.getElementById("videoDetail");
   detail.classList.add("show");
 
-  document.getElementById("videoFrame").src =
-    "https://www.youtube.com/embed/" + video.id;
+  document.getElementById("videoFrame").src=
+    "https://www.youtube.com/embed/"+video.id;
 
-  document.getElementById("videoTitle").textContent = video.title;
-  document.getElementById("videoDescription").textContent = video.description;
+  document.getElementById("videoTitle").textContent=video.title;
+  document.getElementById("videoDescription").textContent=video.description;
+
 }
 
-function hideVideo() {
-  const detail = document.getElementById("videoDetail");
-  const grid = document.getElementById("videoGrid");
+function hideVideo(){
 
-  if(detail) {
+  const detail=document.getElementById("videoDetail");
+  const grid=document.getElementById("videoGrid");
+
+  if(detail){
+
     detail.classList.remove("show");
-    document.getElementById("videoFrame").src = "";
+    document.getElementById("videoFrame").src="";
+
   }
 
-  if(grid) {
-    grid.style.display = "grid";
+  if(grid){
+    grid.style.display="grid";
   }
+
 }
 
-/* ADMIN DEMO */
+/* ADMIN DÉMO */
 
-document.addEventListener("keydown", e => {
-  if(e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
+document.addEventListener("keydown",e=>{
+
+  if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==="a"){
+
     document.getElementById("admin").classList.toggle("open");
+
   }
+
 });
 
-function adminLogin() {
-  const password = document.getElementById("adminPassword").value;
+function adminLogin(){
 
-  if(password === "GABSHUB-ADMIN") {
+  const password=document.getElementById("adminPassword").value;
+
+  if(password==="GABSHUB-ADMIN"){
+
     alert("Connexion de démonstration réussie !");
-  } else {
+
+  }else{
+
     alert("Mot de passe incorrect.");
+
   }
+
 }
 
 </script>
