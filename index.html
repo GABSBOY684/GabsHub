@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -12,6 +13,19 @@
     box-sizing: border-box;
 }
 
+:root {
+    --blue: #1683ff;
+    --light-blue: #55baff;
+    --dark: #070b18;
+    --card: #10182b;
+}
+
+/* ===== CURSEUR BLEU NEON ===== */
+
+html, body, button, a {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M5 3 L5 25 L11 19 L16 29 L20 27 L15 17 L24 17 Z' fill='%231683ff' stroke='%23ffffff' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3, auto;
+}
+
 body {
     font-family: Arial, Helvetica, sans-serif;
     background: #070b18;
@@ -19,12 +33,80 @@ body {
     overflow-x: hidden;
 }
 
-:root {
-    --blue: #1683ff;
-    --light-blue: #55baff;
-    --dark: #070b18;
-    --card: #10182b;
+/* ===== ECLAIRS ANIMES ===== */
+
+.lightning {
+    position: fixed;
+    z-index: 0;
+    color: #1683ff;
+    font-size: 30px;
+    pointer-events: none;
+    opacity: 0;
+    text-shadow:
+        0 0 8px #1683ff,
+        0 0 20px #1683ff,
+        0 0 40px #55baff;
+    animation: lightningFlash 7s infinite;
 }
+
+.lightning:nth-child(1) {
+    top: 18%;
+    left: 8%;
+    animation-delay: 0s;
+}
+
+.lightning:nth-child(2) {
+    top: 60%;
+    left: 88%;
+    animation-delay: 2s;
+}
+
+.lightning:nth-child(3) {
+    top: 85%;
+    left: 15%;
+    animation-delay: 4s;
+}
+
+.lightning:nth-child(4) {
+    top: 30%;
+    left: 78%;
+    animation-delay: 1s;
+}
+
+.lightning:nth-child(5) {
+    top: 75%;
+    left: 65%;
+    animation-delay: 3s;
+}
+
+.lightning:nth-child(6) {
+    top: 45%;
+    left: 45%;
+    animation-delay: 5s;
+}
+
+@keyframes lightningFlash {
+    0%, 85%, 100% {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    87% {
+        opacity: 0.15;
+    }
+
+    88% {
+        opacity: 0.8;
+        transform: scale(1.2);
+    }
+
+    90% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+}
+
+/* ===== HEADER ===== */
 
 header {
     position: sticky;
@@ -58,7 +140,6 @@ nav button {
     color: white;
     font-size: 15px;
     font-weight: bold;
-    cursor: pointer;
     padding: 10px 14px;
     border-radius: 10px;
     transition: 0.3s;
@@ -70,10 +151,14 @@ nav button.active {
     box-shadow: 0 0 15px rgba(22, 131, 255, 0.35);
 }
 
+/* ===== PAGES ===== */
+
 .page {
     display: none;
     min-height: calc(100vh - 90px);
     animation: fade 0.5s ease;
+    position: relative;
+    z-index: 1;
 }
 
 .page.active {
@@ -85,6 +170,7 @@ nav button.active {
         opacity: 0;
         transform: translateY(12px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -137,6 +223,8 @@ h3 {
     margin-bottom: 35px;
 }
 
+/* ===== CARTES ===== */
+
 .cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -162,6 +250,8 @@ h3 {
     color: #b7c5dc;
     line-height: 1.7;
 }
+
+/* ===== TIMELINE ===== */
 
 .timeline {
     border-left: 3px solid var(--blue);
@@ -195,6 +285,8 @@ h3 {
     line-height: 1.7;
 }
 
+/* ===== RESEAUX SOCIAUX ===== */
+
 .socials {
     display: flex;
     flex-wrap: wrap;
@@ -220,6 +312,8 @@ h3 {
     box-shadow: 0 0 18px rgba(22, 131, 255, 0.3);
 }
 
+/* ===== HISTOIRE ===== */
+
 .story-chapter {
     background: var(--card);
     border: 1px solid rgba(22, 131, 255, 0.2);
@@ -227,6 +321,11 @@ h3 {
     padding: 30px;
     margin-bottom: 25px;
     line-height: 1.9;
+    transition: 0.3s;
+}
+
+.story-chapter:hover {
+    border-color: rgba(22, 131, 255, 0.6);
 }
 
 .story-chapter h3 {
@@ -255,6 +354,8 @@ h3 {
     text-shadow: 0 0 15px rgba(22, 131, 255, 0.4);
 }
 
+/* ===== NAVIGATION ===== */
+
 .navigation-pages {
     display: flex;
     justify-content: center;
@@ -262,13 +363,14 @@ h3 {
     gap: 20px;
     padding: 25px;
     margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
 }
 
 .navigation-pages button {
     background: #10182b;
     border: 1px solid rgba(22, 131, 255, 0.3);
     color: white;
-    cursor: pointer;
     border-radius: 12px;
     padding: 12px 18px;
     font-size: 18px;
@@ -288,9 +390,8 @@ h3 {
     width: 12px;
     height: 12px;
     background: #42516b;
-    border-radius: 50%;
     border: none;
-    cursor: pointer;
+    border-radius: 50%;
     transition: 0.3s;
 }
 
@@ -300,13 +401,19 @@ h3 {
     transform: scale(1.2);
 }
 
+/* ===== FOOTER ===== */
+
 footer {
     border-top: 1px solid rgba(22, 131, 255, 0.2);
     padding: 25px;
     text-align: center;
     color: #8292ac;
     font-size: 14px;
+    position: relative;
+    z-index: 1;
 }
+
+/* ===== MOBILE ===== */
 
 @media (max-width: 700px) {
     header {
@@ -334,12 +441,38 @@ footer {
         padding: 22px;
     }
 }
+
+/* Respecte les preferences de mouvement */
+
+@media (prefers-reduced-motion: reduce) {
+    .lightning {
+        animation: none;
+        display: none;
+    }
+
+    * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
 </style>
 </head>
 
 <body>
 
+<!-- ECLAIRS DECORATIFS -->
+
+<div class="lightning">ϟ</div>
+<div class="lightning">ϟ</div>
+<div class="lightning">ϟ</div>
+<div class="lightning">ϟ</div>
+<div class="lightning">ϟ</div>
+<div class="lightning">ϟ</div>
+
+<!-- HEADER -->
+
 <header>
+
     <img src="Logo GABSBOY bleu néon avec clap de cinéma.png"
          class="logo" alt="Logo Gabsboy">
 
@@ -348,12 +481,15 @@ footer {
         <button onclick="goToPage(1)" id="nav1">À propos</button>
         <button onclick="goToPage(2)" id="nav2">Mon histoire</button>
     </nav>
+
 </header>
 
 <!-- PAGE 1 : ACCUEIL -->
+
 <section class="page active" id="page0">
 
     <div class="hero">
+
         <h1>Bienvenue sur GabsHub</h1>
 
         <p>
@@ -364,26 +500,30 @@ footer {
         </p>
 
         <div class="socials">
+
             <a href="https://www.youtube.com/@GABSBOYofficiel"
-               target="_blank">YouTube</a>
+               target="_blank" rel="noopener noreferrer">YouTube</a>
 
             <a href="https://www.twitch.tv/gabsboy_off"
-               target="_blank">Twitch</a>
+               target="_blank" rel="noopener noreferrer">Twitch</a>
 
             <a href="https://www.tiktok.com/@gabsboy_off"
-               target="_blank">TikTok</a>
+               target="_blank" rel="noopener noreferrer">TikTok</a>
 
             <a href="https://x.com/@GABSBOY_Off"
-               target="_blank">X</a>
+               target="_blank" rel="noopener noreferrer">X</a>
 
             <a href="https://discord.com/invite/Jp8rsrKZHM"
-               target="_blank">Discord</a>
+               target="_blank" rel="noopener noreferrer">Discord</a>
+
         </div>
+
     </div>
 
 </section>
 
-<!-- PAGE 2 : À PROPOS -->
+<!-- PAGE 2 : A PROPOS -->
+
 <section class="page" id="page1">
 
     <div class="container">
@@ -430,19 +570,25 @@ footer {
         <div class="timeline">
 
             <div class="timeline-item">
+
                 <h3>23 OCTOBRE 2024</h3>
+
                 <p>
                     Création de ma chaîne YouTube,
                     une nouvelle aventure commence.
                 </p>
+
             </div>
 
             <div class="timeline-item">
+
                 <h3>FÉVRIER 2025</h3>
+
                 <p>
                     Publication de mes premières vidéos
                     sur YouTube.
                 </p>
+
             </div>
 
         </div>
@@ -482,6 +628,7 @@ footer {
 </section>
 
 <!-- PAGE 3 : MON HISTOIRE -->
+
 <section class="page" id="page2">
 
     <div class="container">
@@ -614,6 +761,7 @@ footer {
 </section>
 
 <!-- NAVIGATION ENTRE LES PAGES -->
+
 <div class="navigation-pages">
 
     <button onclick="previousPage()" aria-label="Page précédente">
@@ -621,9 +769,19 @@ footer {
     </button>
 
     <div class="dots">
-        <button class="dot active" onclick="goToPage(0)" aria-label="Accueil"></button>
-        <button class="dot" onclick="goToPage(1)" aria-label="À propos"></button>
-        <button class="dot" onclick="goToPage(2)" aria-label="Mon histoire"></button>
+
+        <button class="dot active"
+                onclick="goToPage(0)"
+                aria-label="Accueil"></button>
+
+        <button class="dot"
+                onclick="goToPage(1)"
+                aria-label="À propos"></button>
+
+        <button class="dot"
+                onclick="goToPage(2)"
+                aria-label="Mon histoire"></button>
+
     </div>
 
     <button onclick="nextPage()" aria-label="Page suivante">
@@ -632,9 +790,13 @@ footer {
 
 </div>
 
+<!-- FOOTER -->
+
 <footer>
     © 2026 GabsHub — Gabsboy
 </footer>
+
+<!-- JAVASCRIPT -->
 
 <script>
 
