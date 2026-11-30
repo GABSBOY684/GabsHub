@@ -4,381 +4,290 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GabsHub - Gabsboy</title>
+<title>GabsHub | Gabsboy</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
 :root {
     --blue: #1683ff;
-    --light-blue: #55baff;
-    --dark: #070b18;
-    --card: #10182b;
+    --lightblue: #62b5ff;
+    --white: #f5f8ff;
+    --bg: #050b18;
+    --card: #0d1830;
 }
 
-/* ===== CURSEUR BLEU NEON ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-html, body, button, a {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M5 3 L5 25 L11 19 L16 29 L20 27 L15 17 L24 17 Z' fill='%231683ff' stroke='%23ffffff' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3, auto;
+html {
+    scroll-behavior: smooth;
 }
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: #070b18;
-    color: white;
+    background: var(--bg);
+    color: var(--white);
+    min-height: 100vh;
     overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M5 3 L5 25 L11 19 L16 28 L20 25 L15 16 L23 16 Z' fill='%231683ff' stroke='white' stroke-width='1.4'/%3E%3C/svg%3E") 5 3, auto;
 }
 
-/* ===== ECLAIRS ANIMES ===== */
+a, button, input {
+    cursor: inherit;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(22,131,255,.12), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(22,131,255,.08), transparent 40%);
+    pointer-events: none;
+    z-index: -2;
+}
 
 .lightning {
     position: fixed;
-    z-index: 0;
     color: #1683ff;
-    font-size: 30px;
+    font-size: 50px;
+    opacity: .07;
+    text-shadow: 0 0 20px #1683ff;
     pointer-events: none;
-    opacity: 0;
-    text-shadow:
-        0 0 8px #1683ff,
-        0 0 20px #1683ff,
-        0 0 40px #55baff;
-    animation: lightningFlash 7s infinite;
+    z-index: -1;
+    animation: lightningFlash 5s infinite;
 }
 
-.lightning:nth-child(1) {
-    top: 18%;
-    left: 8%;
-    animation-delay: 0s;
-}
-
-.lightning:nth-child(2) {
-    top: 60%;
-    left: 88%;
-    animation-delay: 2s;
-}
-
-.lightning:nth-child(3) {
-    top: 85%;
-    left: 15%;
-    animation-delay: 4s;
-}
-
-.lightning:nth-child(4) {
-    top: 30%;
-    left: 78%;
-    animation-delay: 1s;
-}
-
-.lightning:nth-child(5) {
-    top: 75%;
-    left: 65%;
-    animation-delay: 3s;
-}
-
-.lightning:nth-child(6) {
-    top: 45%;
-    left: 45%;
-    animation-delay: 5s;
-}
+.lightning:nth-child(1) { top: 12%; left: 8%; animation-delay: 0s; }
+.lightning:nth-child(2) { top: 25%; right: 8%; animation-delay: 1.2s; }
+.lightning:nth-child(3) { bottom: 18%; left: 14%; animation-delay: 2s; }
+.lightning:nth-child(4) { bottom: 25%; right: 12%; animation-delay: 2.8s; }
+.lightning:nth-child(5) { top: 55%; left: 3%; animation-delay: 3.5s; }
+.lightning:nth-child(6) { top: 65%; right: 3%; animation-delay: 4.1s; }
 
 @keyframes lightningFlash {
-    0%, 85%, 100% {
-        opacity: 0;
-        transform: scale(0.7);
-    }
-
-    87% {
-        opacity: 0.15;
-    }
-
-    88% {
-        opacity: 0.8;
-        transform: scale(1.2);
-    }
-
-    90% {
-        opacity: 0;
-        transform: scale(0.8);
-    }
+    0%, 90%, 100% { opacity: .035; }
+    92%, 95% { opacity: .20; }
 }
 
-/* ===== HEADER ===== */
-
 header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(7, 11, 24, 0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(22, 131, 255, 0.25);
-    padding: 15px 7%;
+    width: 100%;
+    padding: 20px 6%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(22,131,255,.2);
+    background: rgba(5,11,24,.85);
+    backdrop-filter: blur(12px);
 }
 
 .logo {
-    width: 180px;
-    max-width: 40vw;
-    object-fit: contain;
+    width: 85px;
+    height: auto;
+    filter: drop-shadow(0 0 8px rgba(22,131,255,.5));
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand-name {
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: var(--blue);
+    text-shadow: 0 0 12px rgba(22,131,255,.5);
 }
 
 nav {
     display: flex;
-    gap: 15px;
+    gap: 12px;
     flex-wrap: wrap;
 }
 
 nav button {
-    border: none;
-    background: transparent;
     color: white;
-    font-size: 15px;
+    background: transparent;
+    border: 1px solid rgba(22,131,255,.5);
+    border-radius: 12px;
+    padding: 11px 17px;
+    font-size: 14px;
     font-weight: bold;
-    padding: 10px 14px;
-    border-radius: 10px;
-    transition: 0.3s;
+    transition: .3s;
+    cursor: pointer;
 }
 
 nav button:hover,
 nav button.active {
     background: var(--blue);
-    box-shadow: 0 0 15px rgba(22, 131, 255, 0.35);
+    box-shadow: 0 0 18px rgba(22,131,255,.45);
 }
 
-/* ===== PAGES ===== */
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 55px 25px 30px;
+}
 
 .page {
     display: none;
-    min-height: calc(100vh - 90px);
-    animation: fade 0.5s ease;
-    position: relative;
-    z-index: 1;
+    animation: fadeIn .45s ease;
 }
 
 .page.active {
     display: block;
 }
 
-@keyframes fade {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.container {
-    max-width: 1150px;
-    margin: auto;
-    padding: 65px 25px;
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .hero {
-    min-height: 85vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
     text-align: center;
-    padding: 40px 20px;
+    padding: 50px 20px 70px;
 }
 
 .hero h1 {
-    font-size: clamp(38px, 7vw, 75px);
-    margin-bottom: 20px;
-    color: var(--light-blue);
-    text-shadow: 0 0 25px rgba(22, 131, 255, 0.35);
-}
-
-.hero p {
-    max-width: 750px;
-    font-size: 19px;
-    line-height: 1.8;
-    color: #c9d6eb;
-}
-
-h2 {
-    font-size: 36px;
-    color: var(--light-blue);
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    color: var(--blue);
+    text-shadow: 0 0 25px rgba(22,131,255,.5);
     margin-bottom: 25px;
 }
 
-h3 {
-    margin-bottom: 12px;
-}
-
-.section-intro {
-    color: #b7c5dc;
+.hero p {
+    font-size: 1.2rem;
     line-height: 1.8;
-    margin-bottom: 35px;
+    max-width: 700px;
+    margin: auto;
+    color: #c9d7f0;
 }
 
-/* ===== CARTES ===== */
+.section-title {
+    font-size: 2.2rem;
+    color: var(--blue);
+    margin-bottom: 30px;
+    text-shadow: 0 0 15px rgba(22,131,255,.3);
+}
 
 .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
     gap: 22px;
-    margin: 35px 0;
 }
 
 .card {
-    background: linear-gradient(145deg, #10182b, #0b1120);
-    border: 1px solid rgba(22, 131, 255, 0.22);
-    padding: 25px;
-    border-radius: 18px;
-    transition: 0.3s;
+    background: linear-gradient(145deg, #0d1830, #091221);
+    border: 1px solid rgba(22,131,255,.25);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 0 15px rgba(0,0,0,.2);
+    transition: .3s;
 }
 
 .card:hover {
     transform: translateY(-5px);
     border-color: var(--blue);
-    box-shadow: 0 0 25px rgba(22, 131, 255, 0.12);
+    box-shadow: 0 0 25px rgba(22,131,255,.15);
+}
+
+.card h3 {
+    color: var(--lightblue);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
 }
 
 .card p {
-    color: #b7c5dc;
     line-height: 1.7;
+    color: #c5d1e6;
 }
 
-/* ===== TIMELINE ===== */
-
-.timeline {
-    border-left: 3px solid var(--blue);
-    margin: 30px 0;
-    padding-left: 25px;
+.date {
+    color: var(--blue);
+    font-weight: bold;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
 }
 
-.timeline-item {
-    margin-bottom: 30px;
+.story {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.story-card {
     position: relative;
+    border-left: 3px solid var(--blue);
+    padding: 25px 30px;
+    background: rgba(13,24,48,.75);
+    border-radius: 0 18px 18px 0;
+    box-shadow: 0 0 15px rgba(22,131,255,.06);
 }
 
-.timeline-item::before {
-    content: "";
-    position: absolute;
-    left: -34px;
-    top: 5px;
-    width: 14px;
-    height: 14px;
-    background: var(--blue);
-    border-radius: 50%;
-    box-shadow: 0 0 12px var(--blue);
+.story-card h3 {
+    color: var(--lightblue);
+    margin-bottom: 15px;
+    font-size: 1.35rem;
 }
 
-.timeline-item h3 {
-    color: var(--light-blue);
+.story-card p {
+    line-height: 1.9;
+    color: #d0d9ea;
 }
-
-.timeline-item p {
-    color: #b7c5dc;
-    line-height: 1.7;
-}
-
-/* ===== RESEAUX SOCIAUX ===== */
 
 .socials {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 15px;
-    margin-top: 35px;
+    margin-top: 30px;
 }
 
-.socials a {
+.social-btn {
     text-decoration: none;
-    color: white;
-    background: #10182b;
-    border: 1px solid rgba(22, 131, 255, 0.3);
-    padding: 15px 22px;
+    padding: 14px 22px;
+    border: 1px solid rgba(22,131,255,.5);
     border-radius: 12px;
+    color: white;
+    background: var(--card);
     font-weight: bold;
-    transition: 0.3s;
+    transition: .3s;
 }
 
-.socials a:hover {
+.social-btn:hover {
     background: var(--blue);
     transform: translateY(-3px);
-    box-shadow: 0 0 18px rgba(22, 131, 255, 0.3);
+    box-shadow: 0 0 20px rgba(22,131,255,.35);
 }
 
-/* ===== HISTOIRE ===== */
-
-.story-chapter {
-    background: var(--card);
-    border: 1px solid rgba(22, 131, 255, 0.2);
-    border-radius: 18px;
-    padding: 30px;
-    margin-bottom: 25px;
-    line-height: 1.9;
-    transition: 0.3s;
-}
-
-.story-chapter:hover {
-    border-color: rgba(22, 131, 255, 0.6);
-}
-
-.story-chapter h3 {
-    color: var(--light-blue);
-    margin-bottom: 15px;
-}
-
-.story-chapter p {
-    color: #d0daeb;
-}
-
-.story-number {
-    color: var(--blue);
-    font-weight: bold;
-    font-size: 14px;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-}
-
-.story-ending {
-    color: var(--light-blue);
-    text-align: center;
-    font-size: 25px;
-    font-weight: bold;
-    padding: 40px 10px;
-    text-shadow: 0 0 15px rgba(22, 131, 255, 0.4);
-}
-
-/* ===== NAVIGATION ===== */
-
-.navigation-pages {
+.page-navigation {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 20px;
-    padding: 25px;
-    margin-bottom: 20px;
-    position: relative;
-    z-index: 2;
+    gap: 25px;
+    margin: 50px 0 20px;
 }
 
-.navigation-pages button {
-    background: #10182b;
-    border: 1px solid rgba(22, 131, 255, 0.3);
+.page-arrow {
+    background: var(--card);
     color: white;
-    border-radius: 12px;
-    padding: 12px 18px;
-    font-size: 18px;
-    transition: 0.3s;
+    border: 1px solid var(--blue);
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+    transition: .3s;
+    cursor: pointer;
 }
 
-.navigation-pages button:hover {
+.page-arrow:hover {
     background: var(--blue);
+    box-shadow: 0 0 15px rgba(22,131,255,.5);
 }
 
 .dots {
@@ -389,10 +298,11 @@ h3 {
 .dot {
     width: 12px;
     height: 12px;
-    background: #42516b;
-    border: none;
     border-radius: 50%;
-    transition: 0.3s;
+    background: #33435f;
+    border: none;
+    transition: .3s;
+    cursor: pointer;
 }
 
 .dot.active {
@@ -401,58 +311,116 @@ h3 {
     transform: scale(1.2);
 }
 
-/* ===== FOOTER ===== */
-
 footer {
-    border-top: 1px solid rgba(22, 131, 255, 0.2);
-    padding: 25px;
     text-align: center;
-    color: #8292ac;
-    font-size: 14px;
-    position: relative;
-    z-index: 1;
+    padding: 30px 20px 110px;
+    color: #7789a7;
+    border-top: 1px solid rgba(22,131,255,.15);
+    margin-top: 50px;
 }
 
-/* ===== MOBILE ===== */
+/* Lecteur musical */
+
+.music-player {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: rgba(9,18,35,.95);
+    border: 1px solid rgba(22,131,255,.65);
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 25px rgba(22,131,255,.18);
+    max-width: calc(100% - 30px);
+}
+
+.music-play {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: var(--blue);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.music-play:hover {
+    box-shadow: 0 0 20px rgba(22,131,255,.7);
+    transform: scale(1.08);
+}
+
+.music-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.music-title {
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+}
+
+.music-status {
+    font-size: 11px;
+    color: var(--lightblue);
+}
+
+.volume {
+    width: 85px;
+    accent-color: var(--blue);
+}
 
 @media (max-width: 700px) {
     header {
-        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .brand {
+        justify-content: center;
     }
 
     nav {
         justify-content: center;
     }
 
-    nav button {
-        font-size: 13px;
-        padding: 8px 10px;
+    main {
+        padding: 35px 18px;
     }
 
-    .container {
-        padding: 45px 18px;
+    .hero {
+        padding: 30px 10px 50px;
     }
 
-    h2 {
-        font-size: 28px;
+    .hero p {
+        font-size: 1rem;
     }
 
-    .story-chapter {
-        padding: 22px;
-    }
-}
-
-/* Respecte les preferences de mouvement */
-
-@media (prefers-reduced-motion: reduce) {
-    .lightning {
-        animation: none;
-        display: none;
+    .music-player {
+        right: 10px;
+        bottom: 10px;
+        gap: 8px;
+        padding: 10px;
     }
 
-    * {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
+    .volume {
+        width: 65px;
+    }
+
+    .music-title {
+        font-size: 12px;
+    }
+
+    footer {
+        padding-bottom: 120px;
     }
 }
 </style>
@@ -460,193 +428,173 @@ footer {
 
 <body>
 
-<!-- ECLAIRS DECORATIFS -->
-
 <div class="lightning">ϟ</div>
 <div class="lightning">ϟ</div>
 <div class="lightning">ϟ</div>
 <div class="lightning">ϟ</div>
 <div class="lightning">ϟ</div>
 <div class="lightning">ϟ</div>
-
-<!-- HEADER -->
 
 <header>
-
-    <img src="Logo GABSBOY bleu néon avec clap de cinéma.png"
-         class="logo" alt="Logo Gabsboy">
+    <div class="brand">
+        <img class="logo"
+             src="Logo GABSBOY bleu néon avec clap de cinéma.png"
+             alt="Logo Gabsboy">
+        <div class="brand-name">GabsHub</div>
+    </div>
 
     <nav>
-        <button onclick="goToPage(0)" class="active" id="nav0">Accueil</button>
-        <button onclick="goToPage(1)" id="nav1">À propos</button>
-        <button onclick="goToPage(2)" id="nav2">Mon histoire</button>
+        <button class="active" data-page="0">Accueil</button>
+        <button data-page="1">À propos</button>
+        <button data-page="2">Mon histoire</button>
     </nav>
-
 </header>
+
+<main>
 
 <!-- PAGE 1 : ACCUEIL -->
 
 <section class="page active" id="page0">
-
     <div class="hero">
-
         <h1>Bienvenue sur GabsHub</h1>
-
         <p>
-            Salut, moi c'est Gabsboy ! Je crée des vidéos,
-            je partage mon univers et je développe des projets
-            autour de la vidéo, du gaming et de la création numérique.
-            Bienvenue dans mon univers !
+            Bienvenue dans mon univers ! Retrouvez mes projets,
+            mes réseaux sociaux, mon parcours et tout ce qui
+            tourne autour de la création et du gaming.
         </p>
 
         <div class="socials">
+            <a class="social-btn"
+               href="https://www.youtube.com/@GABSBOYofficiel"
+               target="_blank" rel="noopener noreferrer">
+                YouTube
+            </a>
 
-            <a href="https://www.youtube.com/@GABSBOYofficiel"
-               target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a class="social-btn"
+               href="https://www.twitch.tv/gabsboy_off"
+               target="_blank" rel="noopener noreferrer">
+                Twitch
+            </a>
 
-            <a href="https://www.twitch.tv/gabsboy_off"
-               target="_blank" rel="noopener noreferrer">Twitch</a>
+            <a class="social-btn"
+               href="https://www.tiktok.com/@gabsboy_off"
+               target="_blank" rel="noopener noreferrer">
+                TikTok
+            </a>
 
-            <a href="https://www.tiktok.com/@gabsboy_off"
-               target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a class="social-btn"
+               href="https://x.com/@GABSBOY_Off"
+               target="_blank" rel="noopener noreferrer">
+                X
+            </a>
 
-            <a href="https://x.com/@GABSBOY_Off"
-               target="_blank" rel="noopener noreferrer">X</a>
-
-            <a href="https://discord.com/invite/Jp8rsrKZHM"
-               target="_blank" rel="noopener noreferrer">Discord</a>
-
+            <a class="social-btn"
+               href="https://discord.com/invite/Jp8rsrKZHM"
+               target="_blank" rel="noopener noreferrer">
+                Discord
+            </a>
         </div>
-
     </div>
 
+    <div class="cards">
+        <article class="card">
+            <h3>🎬 Création</h3>
+            <p>
+                Je découvre, expérimente et crée des vidéos
+                pour partager mon univers.
+            </p>
+        </article>
+
+        <article class="card">
+            <h3>🎮 Gaming</h3>
+            <p>
+                Le gaming fait partie de mon univers :
+                jeux, découvertes et projets.
+            </p>
+        </article>
+
+        <article class="card">
+            <h3>🚀 Mes projets</h3>
+            <p>
+                GabsHub est un espace où je rassemble
+                mes idées, mes projets et mes créations.
+            </p>
+        </article>
+    </div>
 </section>
 
 <!-- PAGE 2 : A PROPOS -->
 
 <section class="page" id="page1">
+    <h2 class="section-title">À propos de moi</h2>
 
-    <div class="container">
-
-        <h2>Salut, moi c'est Gabsboy !</h2>
-
-        <p class="section-intro">
-            Je suis un créateur passionné par la vidéo, le gaming
-            et la création numérique. J'aime découvrir de nouvelles
-            choses, créer des projets et améliorer mes montages
-            au fil du temps.
+    <div class="card" style="margin-bottom:25px;">
+        <h3>Salut, moi c'est Gabsboy !</h3>
+        <p>
+            Je suis un créateur de contenu passionné par la vidéo,
+            la création et mon univers numérique.
+            Sur mes réseaux, je partage mes vidéos,
+            mes projets et plein d'autres choses.
         </p>
-
-        <div class="cards">
-
-            <div class="card">
-                <h3>🎬 Créateur vidéo</h3>
-                <p>
-                    J'aime créer, monter et améliorer des vidéos
-                    pour partager mes idées et mon univers.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>🎮 Passionné de gaming</h3>
-                <p>
-                    Le gaming fait partie de mes univers préférés,
-                    notamment Roblox et Fortnite.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>💻 Création numérique</h3>
-                <p>
-                    J'aime imaginer et développer des projets
-                    numériques, des sites et des créations.
-                </p>
-            </div>
-
-        </div>
-
-        <h2>Mon parcours</h2>
-
-        <div class="timeline">
-
-            <div class="timeline-item">
-
-                <h3>23 OCTOBRE 2024</h3>
-
-                <p>
-                    Création de ma chaîne YouTube,
-                    une nouvelle aventure commence.
-                </p>
-
-            </div>
-
-            <div class="timeline-item">
-
-                <h3>FÉVRIER 2025</h3>
-
-                <p>
-                    Publication de mes premières vidéos
-                    sur YouTube.
-                </p>
-
-            </div>
-
-        </div>
-
-        <h2>Mes passions</h2>
-
-        <div class="cards">
-
-            <div class="card">
-                <h3>🎬 Montage vidéo</h3>
-                <p>
-                    Découvrir de nouvelles techniques,
-                    créer des effets et raconter des histoires.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>🎮 Gaming</h3>
-                <p>
-                    Jouer, découvrir des jeux et partager
-                    des moments de gaming.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>💻 Projets</h3>
-                <p>
-                    Imaginer, construire et donner vie
-                    à de nouvelles idées.
-                </p>
-            </div>
-
-        </div>
-
     </div>
 
+    <div class="cards">
+        <article class="card">
+            <h3>🎥 La vidéo</h3>
+            <p>
+                J'aime découvrir le montage vidéo, tester de nouvelles
+                techniques, travailler les effets et améliorer
+                mes créations.
+            </p>
+        </article>
+
+        <article class="card">
+            <h3>🎮 Le gaming</h3>
+            <p>
+                Les jeux vidéo sont également une partie
+                importante de mon univers et de mes projets.
+            </p>
+        </article>
+
+        <article class="card">
+            <h3>🌐 Mon univers</h3>
+            <p>
+                GabsHub rassemble mes réseaux, mes idées
+                et mes projets dans un seul endroit.
+            </p>
+        </article>
+    </div>
+
+    <div class="story" style="margin-top:30px;">
+        <article class="story-card">
+            <div class="date">23 OCTOBRE 2024</div>
+            <h3>La création de ma chaîne</h3>
+            <p>
+                C'est le début de mon aventure sur YouTube
+                et de mon univers de créateur.
+            </p>
+        </article>
+
+        <article class="story-card">
+            <div class="date">FÉVRIER 2025</div>
+            <h3>Mes premières vidéos</h3>
+            <p>
+                Je commence à publier mes premières vidéos
+                et à découvrir davantage la création de contenu.
+            </p>
+        </article>
+    </div>
 </section>
 
 <!-- PAGE 3 : MON HISTOIRE -->
 
 <section class="page" id="page2">
+    <h2 class="section-title">Mon histoire sur YouTube</h2>
 
-    <div class="container">
+    <div class="story">
 
-        <h2>Mon histoire sur YouTube</h2>
-
-        <p class="section-intro">
-            Chaque créateur a ses débuts. Voici comment
-            mon aventure sur YouTube a commencé,
-            et comment ma passion a évolué.
-        </p>
-
-        <div class="story-chapter">
-
-            <div class="story-number">CHAPITRE 01</div>
-
+        <article class="story-card">
             <h3>MES DÉBUTS EN SIXIÈME</h3>
-
             <p>
                 Tout a commencé en sixième. À cette époque,
                 un de mes meilleurs potes avait créé sa propre
@@ -654,175 +602,142 @@ footer {
                 publiait ses contenus et ça m'a donné envie
                 de découvrir cet univers à mon tour.
             </p>
+        </article>
 
+        <article class="story-card">
+            <h3>MES PREMIERS MONTAGES</h3>
             <p>
                 En parallèle, j'ai commencé à m'intéresser
                 au montage vidéo sur téléphone, notamment
                 avec CapCut. Je réalisais mes premiers petits
-                montages, je testais des modèles, je découvrais
-                les effets, les transitions et tout ce qu'on
-                pouvait faire avec une vidéo.
+                montages, je testais des modèles,
+                je découvrais les effets et j'apprenais
+                petit à petit.
             </p>
+        </article>
 
-        </div>
-
-        <div class="story-chapter">
-
-            <div class="story-number">CHAPITRE 02</div>
-
-            <h3>LA CRÉATION DE MA CHAÎNE</h3>
-
-            <p>
-                Un autre pote m'avait proposé de créer
-                une chaîne YouTube ensemble. Finalement,
-                le projet n'a pas abouti.
-            </p>
-
-            <p>
-                Mais un ami qui avait déjà sa chaîne
-                m'a encouragé à me lancer. Il m'a aidé
-                à créer ma chaîne pendant un appel.
-                Et c'est ainsi que ma chaîne YouTube
-                a été créée le 23 octobre 2024.
-            </p>
-
-        </div>
-
-        <div class="story-chapter">
-
-            <div class="story-number">CHAPITRE 03</div>
-
+        <article class="story-card">
             <h3>MES PREMIÈRES VIDÉOS</h3>
-
             <p>
-                En février 2025, j'ai commencé à publier
-                mes premières vidéos. Au début, mes montages
-                étaient assez rapides et je faisais surtout
-                des vidéos autour de Roblox et Fortnite.
+                J'ai progressivement commencé à créer
+                et publier mes propres vidéos.
+                Chaque création me permettait
+                de découvrir de nouvelles choses
+                et de progresser.
             </p>
+        </article>
 
+        <article class="story-card">
+            <h3>UNE PASSION QUI GRANDIT</h3>
             <p>
-                Je testais différents contenus,
-                je publiais, je découvrais et je cherchais
-                petit à petit ce qui me plaisait le plus.
+                Au fil du temps, le montage et la création
+                de contenu sont devenus de plus en plus
+                importants dans mon univers.
+                J'ai commencé à imaginer de nouveaux projets,
+                de nouvelles vidéos et de nouvelles idées.
             </p>
+        </article>
 
-        </div>
-
-        <div class="story-chapter">
-
-            <div class="story-number">CHAPITRE 04</div>
-
-            <h3>L'ÉVOLUTION DE MES MONTAGES</h3>
-
-            <p>
-                Au fil du temps, j'ai commencé à améliorer
-                mes vidéos. Je découvrais de nouvelles
-                techniques, je travaillais mes Shorts,
-                je cherchais à rendre mes montages
-                plus intéressants et plus travaillés.
-            </p>
-
-            <p>
-                Le montage vidéo est progressivement devenu
-                bien plus qu'une simple activité :
-                c'est une véritable passion.
-            </p>
-
-        </div>
-
-        <div class="story-chapter">
-
-            <div class="story-number">CHAPITRE 05</div>
-
+        <article class="story-card">
             <h3>AUJOURD'HUI ET DEMAIN</h3>
-
             <p>
-                Aujourd'hui, le montage vidéo est devenu
-                une passion qui me pousse à apprendre,
-                à progresser et à créer de nouveaux projets.
+                Aujourd'hui, je continue à apprendre,
+                à créer et à développer mon univers.
+                Je veux progresser, réaliser de nouveaux projets
+                et partager davantage de créations.
+                <br><br>
+                <strong style="color:#62b5ff;">
+                    Et ce n'est que le début !
+                </strong>
             </p>
-
-            <p>
-                Je veux continuer à évoluer dans l'univers
-                de la vidéo, de la création de contenu
-                et de YouTube, en découvrant toujours
-                de nouvelles choses.
-            </p>
-
-        </div>
-
-        <div class="story-ending">
-            ET CE N'EST QUE LE DÉBUT...
-        </div>
+        </article>
 
     </div>
-
 </section>
 
 <!-- NAVIGATION ENTRE LES PAGES -->
 
-<div class="navigation-pages">
-
-    <button onclick="previousPage()" aria-label="Page précédente">
-        &#8592;
-    </button>
+<div class="page-navigation">
+    <button class="page-arrow" id="prevPage"
+            aria-label="Page précédente">❮</button>
 
     <div class="dots">
-
-        <button class="dot active"
-                onclick="goToPage(0)"
+        <button class="dot active" data-page="0"
                 aria-label="Accueil"></button>
-
-        <button class="dot"
-                onclick="goToPage(1)"
+        <button class="dot" data-page="1"
                 aria-label="À propos"></button>
-
-        <button class="dot"
-                onclick="goToPage(2)"
+        <button class="dot" data-page="2"
                 aria-label="Mon histoire"></button>
-
     </div>
 
-    <button onclick="nextPage()" aria-label="Page suivante">
-        &#8594;
+    <button class="page-arrow" id="nextPage"
+            aria-label="Page suivante">❯</button>
+</div>
+
+</main>
+
+<footer>
+    <p>© 2026 Gabsboy — GabsHub</p>
+    <p style="margin-top:10px;">Mon univers, mes projets, mes créations.</p>
+</footer>
+
+<!-- MUSIQUE -->
+
+<audio id="backgroundMusic"
+       src="Deep Blue Néon.mp3"
+       loop
+       preload="auto">
+</audio>
+
+<div class="music-player">
+
+    <button class="music-play" id="playButton"
+            aria-label="Lire la musique">
+        ▶
     </button>
+
+    <div class="music-info">
+        <span class="music-title">Deep Blue Néon</span>
+        <span class="music-status" id="musicStatus">
+            Musique en pause
+        </span>
+    </div>
+
+    <input class="volume"
+           id="volumeControl"
+           type="range"
+           min="0"
+           max="1"
+           step="0.01"
+           value="0.5"
+           aria-label="Volume">
 
 </div>
 
-<!-- FOOTER -->
-
-<footer>
-    © 2026 GabsHub — Gabsboy
-</footer>
-
-<!-- JAVASCRIPT -->
-
 <script>
+/* NAVIGATION ENTRE LES PAGES */
+
+const pages = document.querySelectorAll(".page");
+const navButtons = document.querySelectorAll("nav button");
+const dots = document.querySelectorAll(".dot");
 
 let currentPage = 0;
-const totalPages = 3;
 
-function goToPage(number) {
+function showPage(index) {
+    if (index < 0 || index >= pages.length) return;
 
-    if (number < 0 || number >= totalPages) return;
+    currentPage = index;
 
-    currentPage = number;
-
-    document.querySelectorAll(".page").forEach(function(page) {
-        page.classList.remove("active");
+    pages.forEach((page, i) => {
+        page.classList.toggle("active", i === index);
     });
 
-    document.getElementById("page" + number).classList.add("active");
-
-    document.querySelectorAll("nav button").forEach(function(button) {
-        button.classList.remove("active");
+    navButtons.forEach((button, i) => {
+        button.classList.toggle("active", i === index);
     });
 
-    document.getElementById("nav" + number).classList.add("active");
-
-    document.querySelectorAll(".dot").forEach(function(dot, index) {
-        dot.classList.toggle("active", index === number);
+    dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === index);
     });
 
     window.scrollTo({
@@ -831,14 +746,63 @@ function goToPage(number) {
     });
 }
 
-function nextPage() {
-    goToPage((currentPage + 1) % totalPages);
-}
+navButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        showPage(Number(button.dataset.page));
+    });
+});
 
-function previousPage() {
-    goToPage((currentPage - 1 + totalPages) % totalPages);
-}
+dots.forEach(dot => {
+    dot.addEventListener("click", () => {
+        showPage(Number(dot.dataset.page));
+    });
+});
 
+document.getElementById("prevPage").addEventListener("click", () => {
+    showPage((currentPage - 1 + pages.length) % pages.length);
+});
+
+document.getElementById("nextPage").addEventListener("click", () => {
+    showPage((currentPage + 1) % pages.length);
+});
+
+/* MUSIQUE */
+
+const music = document.getElementById("backgroundMusic");
+const playButton = document.getElementById("playButton");
+const volumeControl = document.getElementById("volumeControl");
+const musicStatus = document.getElementById("musicStatus");
+
+music.volume = 0.5;
+
+playButton.addEventListener("click", async () => {
+    if (music.paused) {
+        try {
+            await music.play();
+            playButton.textContent = "❚❚";
+            musicStatus.textContent = "Musique en lecture";
+        } catch (error) {
+            musicStatus.textContent = "Lecture impossible";
+        }
+    } else {
+        music.pause();
+        playButton.textContent = "▶";
+        musicStatus.textContent = "Musique en pause";
+    }
+});
+
+volumeControl.addEventListener("input", () => {
+    music.volume = Number(volumeControl.value);
+});
+
+music.addEventListener("ended", () => {
+    playButton.textContent = "▶";
+    musicStatus.textContent = "Musique en pause";
+});
+
+music.addEventListener("error", () => {
+    musicStatus.textContent = "Fichier audio introuvable";
+});
 </script>
 
 </body>
