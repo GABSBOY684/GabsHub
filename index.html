@@ -196,6 +196,19 @@ animation:pulse 2s infinite;
   box-shadow:0 0 35px #168aff88;
   filter:brightness(1.25);
 }
+/* COMPTE À REBOURS DU LANCEMENT */
+.launch-countdown{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 16px;width:min(100%,560px);}
+.launch-label{font-size:clamp(13px,2vw,18px);font-weight:800;letter-spacing:3px;color:#8fc5ff;text-shadow:0 0 12px #168aff80;}
+.launch-date{font-size:clamp(12px,1.8vw,16px);color:#c6e1ff;letter-spacing:1px;}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,2vw,14px);width:100%;}
+.countdown-unit{border:1px solid #388bff55;background:#07152d99;border-radius:12px;padding:10px 5px;display:flex;flex-direction:column;gap:5px;min-width:0;box-shadow:0 0 14px #168aff15;}
+.countdown-unit strong{font-size:clamp(24px,5vw,46px);color:white;text-shadow:0 0 16px #168aff;font-variant-numeric:tabular-nums;}
+.countdown-unit span{font-size:clamp(9px,1.5vw,12px);letter-spacing:1px;color:#9bcaff;}
+.laptop.prelaunch{cursor:default;}
+.laptop.prelaunch:hover{transform:none;}
+#intro.launched .intro-subtitle{color:#b6d7ff;}
+#launch-countdown.hidden{display:none;}
+
 #intro.zooming{
   transition:transform 1.15s cubic-bezier(.2,.8,.2,1),opacity .8s;
   transform:scale(2.8)!important;
@@ -748,7 +761,7 @@ right:12px;
 <div id="intro">
 
   <div class="intro-subtitle">
-    Clique sur l'ordinateur pour entrer
+    <span id="intro-message">Le lancement de GabsHub approche…</span>
   </div>
 
   <div class="laptop" onclick="openSite()">
@@ -759,8 +772,18 @@ right:12px;
         GABSHUB
       </div>
 
-      <div class="laptop-welcome">
-        Bienvenue dans mon univers
+      <div class="laptop-welcome" id="launch-welcome">
+        Lancement officiel de GabsHub
+      </div>
+      <div id="launch-countdown" class="launch-countdown" aria-live="polite">
+        <div class="launch-label">OUVERTURE OFFICIELLE</div>
+        <div class="launch-date">6 DÉCEMBRE 2026 · 18 H 00</div>
+        <div class="countdown-grid">
+          <div class="countdown-unit"><strong id="count-days">00</strong><span>JOURS</span></div>
+          <div class="countdown-unit"><strong id="count-hours">00</strong><span>HEURES</span></div>
+          <div class="countdown-unit"><strong id="count-minutes">00</strong><span>MINUTES</span></div>
+          <div class="countdown-unit"><strong id="count-seconds">00</strong><span>SECONDES</span></div>
+        </div>
       </div>
 
     </div>
@@ -1255,9 +1278,50 @@ function previousPage(){
 goPage((currentPage-1+pageNames.length)%pageNames.length);
 }
 
+/* COMPTE À REBOURS — HEURE DE PARIS */
+const launchDate = new Date('2026-12-06T18:00:00+01:00').getTime();
+let launchPassed = Date.now() >= launchDate;
+const launchLaptop = document.querySelector('.laptop');
+const launchIntro = document.getElementById('intro');
+const launchCountdown = document.getElementById('launch-countdown');
+const introMessage = document.getElementById('intro-message');
+
+function updateLaunchCountdown(){
+  const remaining = launchDate - Date.now();
+  if(remaining <= 0){
+    if(!launchPassed) finishCountdownLaunch();
+    return;
+  }
+  const days = Math.floor(remaining / 86400000);
+  const hours = Math.floor((remaining % 86400000) / 3600000);
+  const minutes = Math.floor((remaining % 3600000) / 60000);
+  const seconds = Math.floor((remaining % 60000) / 1000);
+  document.getElementById('count-days').textContent=String(days).padStart(2,'0');
+  document.getElementById('count-hours').textContent=String(hours).padStart(2,'0');
+  document.getElementById('count-minutes').textContent=String(minutes).padStart(2,'0');
+  document.getElementById('count-seconds').textContent=String(seconds).padStart(2,'0');
+}
+function finishCountdownLaunch(){
+  launchPassed=true;
+  launchCountdown.classList.add('hidden');
+  launchLaptop.classList.remove('opened','prelaunch');
+  launchIntro.classList.add('launched');
+  introMessage.textContent='Clique sur l’ordinateur pour entrer';
+  document.querySelector('.intro-subtitle').style.marginBottom='35px';
+}
+if(!launchPassed){
+  launchLaptop.classList.add('opened','prelaunch');
+  introMessage.textContent='GabsHub ouvre bientôt ses portes';
+  updateLaunchCountdown();
+  setInterval(updateLaunchCountdown,1000);
+}else{
+  finishCountdownLaunch();
+}
+
 /* OUVERTURE */
 
 function openSite(){
+  if(!launchPassed)return;
   const intro=document.getElementById("intro");
   const laptop=document.querySelector(".laptop");
   const site=document.getElementById("site");
