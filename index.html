@@ -115,6 +115,10 @@ transform:scale(1.035);
 }
 
 .laptop-screen{
+  transform:perspective(900px) rotateX(-88deg);
+  transform-origin:bottom center;
+  transition:transform 1s ease, box-shadow 1s ease, filter 1s ease;
+  box-shadow:0 0 0 transparent;
 height:clamp(230px,40vw,390px);
 max-height:390px;
 border:12px solid #222b3c;
@@ -186,6 +190,23 @@ animation:pulse 2s infinite;
 50%{opacity:1}
 }
 
+
+.laptop.opened .laptop-screen{
+  transform:perspective(900px) rotateX(0deg);
+  box-shadow:0 0 35px #168aff88;
+  filter:brightness(1.25);
+}
+#intro.zooming{
+  transition:transform 1.15s cubic-bezier(.2,.8,.2,1),opacity .8s;
+  transform:scale(2.8)!important;
+  opacity:0;
+}
+#site{
+  transform:scale(.94);
+  transition:opacity .65s, transform .65s;
+}
+#site.visible{transform:scale(1);}
+#site.closing{opacity:0;transform:scale(.72);}
 /* SITE */
 
 #site{
@@ -322,6 +343,7 @@ transition:.3s;
 .secondary-btn:hover{
 background:#168aff22;
 }
+
 
 /* VIDEOS */
 
@@ -679,6 +701,10 @@ width:90vw;
 }
 
 .laptop-screen{
+  transform:perspective(900px) rotateX(-88deg);
+  transform-origin:bottom center;
+  transition:transform 1s ease, box-shadow 1s ease, filter 1s ease;
+  box-shadow:0 0 0 transparent;
 height:240px;
 }
 
@@ -1099,6 +1125,7 @@ box.appendChild(star);
 createStars("stars",110);
 createStars("stars2",35);
 
+
 /* VIDEOS */
 
 const videos=[
@@ -1231,28 +1258,37 @@ goPage((currentPage-1+pageNames.length)%pageNames.length);
 /* OUVERTURE */
 
 function openSite(){
-
-document.getElementById("intro").style.opacity="0";
-document.getElementById("intro").style.transform="scale(1.08)";
-
-setTimeout(()=>{
-document.getElementById("intro").style.display="none";
-document.getElementById("site").classList.add("visible");
-goPage(0);
-},700);
-
+  const intro=document.getElementById("intro");
+  const laptop=document.querySelector(".laptop");
+  const site=document.getElementById("site");
+  if(intro.classList.contains("opening"))return;
+  intro.classList.add("opening");
+  laptop.classList.add("opened");
+  setTimeout(()=>{
+    intro.classList.add("zooming");
+  },850);
+  setTimeout(()=>{
+    intro.style.display="none";
+    intro.classList.remove("opening","zooming");
+    laptop.classList.remove("opened");
+    site.classList.add("visible");
+    goPage(0);
+  },1900);
 }
 
 function closeSite(){
-
-document.getElementById("site").classList.remove("visible");
-
-setTimeout(()=>{
-document.getElementById("intro").style.display="flex";
-document.getElementById("intro").style.opacity="1";
-document.getElementById("intro").style.transform="scale(1)";
-},700);
-
+  const intro=document.getElementById("intro");
+  const laptop=document.querySelector(".laptop");
+  const site=document.getElementById("site");
+  site.classList.remove("visible");
+  site.classList.add("closing");
+  setTimeout(()=>{
+    site.classList.remove("closing");
+    intro.style.display="flex";
+    intro.style.opacity="1";
+    intro.style.transform="scale(1)";
+    laptop.classList.remove("opened");
+  },650);
 }
 
 /* CLAVIER */
