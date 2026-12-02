@@ -1187,6 +1187,8 @@ right:12px;
       <div class="member-card"><h3>Collaborations reçues</h3><div id="adminCollabs" class="member-list"></div></div>
       <div class="member-card"><h3>Demandes d'assistance</h3><div id="adminTickets" class="member-list"></div></div>
       <div class="member-card"><h3>Participations aux concours</h3><div id="adminParticipants" class="member-list"></div></div>
+      <div class="member-card"><h3>Membres et attribution de points</h3><p>Les points sont modifiables uniquement depuis les fonctions sécurisées.</p><div id="adminMembers" class="member-list"></div></div>
+      <div class="member-card"><h3>Concours et tirages</h3><div id="adminContests" class="member-list"></div></div>
       <button onclick="previewSiteAsAdmin()">Prévisualiser le site avant le lancement</button>
     </div>
     <button style="margin-top:15px;background:#283954" onclick="closeAdmin()">Fermer</button>
@@ -1292,10 +1294,57 @@ async function loadAdminData(){
  document.getElementById("adminTickets").innerHTML=(tickets||[]).map(x=>'<div class="member-item"><strong>'+safeText(x.subject)+'</strong><p>État : '+safeText(x.status)+'</p><select id="ticket-status-'+x.id+'"><option value="waiting">En attente</option><option value="in_progress">En cours</option><option value="resolved">Résolu</option></select><button onclick="adminSetTicket(\''+x.id+'\',\''+x.user_id+'\')">Enregistrer</button></div>').join("")||"Aucune demande.";
  const {data:parts}=await sb.from("event_participants").select("event_id,user_id,created_at").order("created_at",{ascending:false}).limit(100);
  document.getElementById("adminParticipants").innerHTML=(parts||[]).map(x=>'<div class="member-item"><small>Participation • '+safeText(x.event_id)+' • compte '+safeText(x.user_id)+'</small></div>').join("")||"Aucune participation.";
+ await Promise.all([adminLoadMembers(),adminLoadContests()]);
 }
 async function adminSetIdea(id){const status=document.getElementById("idea-status-"+id).value;const {data:idea}=await sb.from("ideas").select("user_id,title").eq("id",id).single();const {error}=await sb.from("ideas").update({status}).eq("id",id);if(!error&&idea)await sb.from("notifications").insert({user_id:idea.user_id,title:"Mise à jour de ton idée",message:"Ton idée « "+idea.title+" » est maintenant : "+status.replace("_"," ")+". "});alert(error?error.message:"Statut mis à jour.");loadAdminData();}
 async function adminSetCollab(id,userId){const status=document.getElementById("collab-status-"+id).value;const {error}=await sb.from("collaborations").update({status}).eq("id",id);if(!error)await sb.from("notifications").insert({user_id:userId,title:"Mise à jour de ta collaboration",message:status==="accepted"?"Ta proposition est acceptée ! Contacte Gabsboy sur Discord : gabsboy_officiel ou par e-mail : gabsboy.youtube.ytb@gmail.com.":"Le statut de ta proposition est maintenant : "+status.replace("_"," ")+". "});alert(error?error.message:"Collaboration mise à jour.");loadAdminData();}
 async function adminSetTicket(id,userId){const status=document.getElementById("ticket-status-"+id).value;const {error}=await sb.from("support_tickets").update({status}).eq("id",id);if(!error)await sb.from("notifications").insert({user_id:userId,title:"Mise à jour de ta demande d'aide",message:"Le statut de ta demande est maintenant : "+status.replace("_"," ")+". "});alert(error?error.message:"Demande mise à jour.");loadAdminData();}
+
+async function adminLoadMembers(){
+ const {data,error}=await sb.from("profiles").select("id,username,points,created_at").order("points",{ascending:false}).limit(100);
+ if(error){document.getElementById("adminMembers").textContent=error.message;return;}
+ document.getElementById("adminMembers").innerHTML=(data||[]).map(u=>'<div class="member-item"><strong>'+safeText(u.username)+'</strong><p>'+u.points+' point(s) • compte créé le '+new Date(u.created_at).toLocaleDateString("fr-FR")+'</p><input type="number" id="points-'+u.id+'" min="-1000" max="1000" step="1" placeholder="Points (+ ou -)"><input id="reason-'+u.id+'" maxlength="180" placeholder="Raison (3 à 180 caractères)"><button onclick="adminAwardPoints(\''+u.id+'\')">Appliquer les points</button></div>').join("")||"Aucun membre.";
+}
+async function adminAwardPoints(userId){
+ const points=Number(document.getElementById("points-"+userId).value),reason=document.getElementById("reason-"+userId).value.trim();
+ if(!Number.isInteger(points)||points===0||Math.abs(points)>1000||reason.length<3){alert("Indique un nombre entier entre -1000 et 1000 (hors 0) et une raison d'au moins 3 caractères.");return;}
+ const {data,error}=await sb.functions.invoke("gabhub-admin-actions",{body:{action:"award_points",userId,points,reason}});
+ if(error||data?.error){alert(data?.error||error.message||"Impossible de modifier les points.");return;}
+ alert("Points mis à jour. Nouveau total : "+data.total);
+ adminLoadMembers();loadLeaderboard();
+}
+async function adminLoadContests(){
+ const [{data:events,error:eErr},{data:draws,error:dErr}]=await Promise.all([
+  sb.from("events").select("id,title,ends_at,status").eq("kind","contest").order("created_at",{ascending:false}).limit(50),
+  sb.from("contest_draws").select("*").order("selected_at",{ascending:false}).limit(50)
+ ]);
+ if(eErr||dErr){document.getElementById("adminContests").textContent=eErr?.message||dErr?.message;return;}
+ const winnerIds=[...new Set((draws||[]).map(d=>d.winner_user_id))];
+ const {data:winners}=winnerIds.length?await sb.from("profiles").select("id,username").in("id",winnerIds):{data:[]};
+ const names=Object.fromEntries((winners||[]).map(w=>[w.id,w.username]));
+ const byEvent=Object.fromEntries((draws||[]).map(d=>[d.event_id,d]));
+ document.getElementById("adminContests").innerHTML=(events||[]).map(e=>{
+  const draw=byEvent[e.id],ended=!e.ends_at||new Date(e.ends_at).getTime()<=Date.now();
+  let action=draw
+   ? '<p>Tirage : '+safeText(draw.status)+' • '+draw.participant_count+' participant(s) • gagnant : '+safeText(names[draw.winner_user_id]||"membre")+'</p>'+(draw.status==="pending_confirmation"?'<button onclick="adminConfirmDraw(\''+draw.id+'\')">Confirmer et notifier le gagnant</button>':'<small>Résultat confirmé</small>')
+   : '<button '+(!ended?'disabled title="Le concours n’est pas terminé"':'')+' onclick="adminDrawContest(\''+e.id+'\')">Effectuer le tirage</button>';
+  return '<div class="member-item"><strong>'+safeText(e.title)+'</strong><p>Fin : '+(e.ends_at?new Date(e.ends_at).toLocaleString("fr-FR"):"aucune date de fin")+'</p>'+action+'</div>';
+ }).join("")||"Aucun concours.";
+}
+async function adminDrawContest(eventId){
+ const {data,error}=await sb.functions.invoke("gabhub-admin-actions",{body:{action:"draw_contest",eventId}});
+ if(error||data?.error){alert(data?.error||error.message||"Le tirage a échoué.");return;}
+ alert("Tirage effectué. Le gagnant est enregistré en attente de ta confirmation.");
+ adminLoadContests();
+}
+async function adminConfirmDraw(drawId){
+ if(!confirm("Confirmer définitivement ce résultat et notifier le gagnant ?"))return;
+ const {data,error}=await sb.functions.invoke("gabhub-admin-actions",{body:{action:"confirm_draw",drawId}});
+ if(error||data?.error){alert(data?.error||error.message||"Impossible de confirmer le tirage.");return;}
+ alert("Résultat confirmé et notification envoyée.");
+ adminLoadContests();
+}
+
 async function adminCreateEvent(){const title=document.getElementById("adminEventTitle").value.trim(),description=document.getElementById("adminEventDescription").value.trim();if(title.length<3){alert("Ajoute un titre.");return;}const {error}=await sb.from("events").insert({title,description,prize:document.getElementById("adminEventPrize").value.trim()||null,starts_at:document.getElementById("adminEventStart").value?new Date(document.getElementById("adminEventStart").value).toISOString():null,ends_at:document.getElementById("adminEventEnd").value?new Date(document.getElementById("adminEventEnd").value).toISOString():null,kind:document.getElementById("adminEventKind").value,status:"published"});alert(error?error.message:"Événement publié.");if(!error)loadEvents();}
 async function adminCreateNews(){const title=document.getElementById("adminNewsTitle").value.trim(),body=document.getElementById("adminNewsBody").value.trim();if(title.length<3||!body){alert("Complète le titre et le texte.");return;}const {error}=await sb.from("news").insert({title,body,published:true});alert(error?error.message:"Actualité publiée.");if(!error)loadNews();}
 function previewSiteAsAdmin(){launchPassed=true;finishCountdownLaunch();closeAdmin();openSite();}
