@@ -70,7 +70,38 @@ pointer-events:none;
 z-index:-1;
 }
 
-/* SIGNATURE */
+/* ECRAN DE CONNEXION AVANT LE SITE */
+.auth-gate{
+position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;
+padding:20px;background:radial-gradient(circle at 50% 35%,#102b55f5,#030816f7 70%);
+}
+.auth-gate[hidden]{display:none}
+.auth-gate-card{
+width:min(480px,100%);background:linear-gradient(145deg,#0d1b35f2,#071020f2);
+border:1px solid #278fff88;border-radius:24px;padding:clamp(22px,5vw,36px);
+text-align:center;box-shadow:0 0 45px #168aff25;
+}
+.auth-gate-logo{font-size:clamp(30px,7vw,46px);font-weight:900;letter-spacing:4px;text-shadow:0 0 22px #168aff}
+.auth-gate-card>p{margin:12px 0 22px}
+.auth-gate-actions{display:grid;gap:11px;margin-top:22px}
+.auth-gate-form{display:none;text-align:left;margin-top:20px}
+.auth-gate-form.active{display:block}
+.auth-gate-form label{display:block;color:#a9d5ff;font-size:13px;margin:12px 0 6px}
+.auth-gate-form input{
+width:100%;padding:13px;border:1px solid #24446a;border-radius:10px;
+background:#030816;color:white;font:inherit;outline:none;
+}
+.auth-gate-form input:focus{border-color:#168aff;box-shadow:0 0 0 3px #168aff22}
+.auth-gate-form button{width:100%;margin-top:13px}
+.auth-gate-note{font-size:12px;color:#8da9c9;margin-top:12px}
+.account-entry{
+position:fixed;top:18px;right:75px;z-index:30;border:1px solid #258aff;
+background:#0b1930;color:white;border-radius:20px;padding:10px 15px;cursor:pointer;
+}
+.account-entry:hover{background:#168aff}
+@media(max-width:700px){.account-entry{top:12px;right:62px;padding:9px 11px;font-size:12px}.auth-gate-card{padding:22px}}
+
+ /* SIGNATURE */
 
 .signature{
 position:fixed;
@@ -782,6 +813,40 @@ right:12px;
 <!-- SIGNATURE -->
 <img class="signature" src="signature gab.png" alt="Signature GABSBOY">
 
+<!-- CONNEXION / INSCRIPTION / INVITÉ -->
+<div class="auth-gate" id="authGate">
+  <div class="auth-gate-card">
+    <div class="auth-gate-logo">GABSHUB</div>
+    <h1 style="font-size:25px;margin:10px 0">Bienvenue sur GabsHub</h1>
+    <p>Connecte-toi, crée ton compte ou découvre le site en invité.</p>
+    <div class="auth-gate-actions" id="authGateChoices">
+      <button class="primary-btn" onclick="showGateForm('signup')">Créer un compte</button>
+      <button class="secondary-btn" onclick="showGateForm('login')">Se connecter</button>
+      <button class="secondary-btn" onclick="continueAsGuest()">Continuer en invité</button>
+    </div>
+    <div class="auth-gate-form" id="gateSignupForm">
+      <h2>Créer un compte</h2>
+      <label for="gateSignupUsername">Pseudo</label>
+      <input id="gateSignupUsername" maxlength="20" autocomplete="username" placeholder="3 à 20 caractères">
+      <label for="gateSignupPassword">Mot de passe</label>
+      <input id="gateSignupPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" placeholder="8 caractères minimum">
+      <button class="primary-btn" onclick="gateSignup()">Créer mon compte</button>
+      <button class="secondary-btn" onclick="showGateChoices()">Retour</button>
+    </div>
+    <div class="auth-gate-form" id="gateLoginForm">
+      <h2>Se connecter</h2>
+      <label for="gateLoginUsername">Pseudo</label>
+      <input id="gateLoginUsername" maxlength="20" autocomplete="username" placeholder="Ton pseudo">
+      <label for="gateLoginPassword">Mot de passe</label>
+      <input id="gateLoginPassword" type="password" maxlength="72" autocomplete="current-password" placeholder="Ton mot de passe">
+      <button class="primary-btn" onclick="gateLogin()">Se connecter</button>
+      <button class="secondary-btn" onclick="showGateChoices()">Retour</button>
+    </div>
+    <p id="gateMessage" class="member-message" aria-live="polite"></p>
+    <p class="auth-gate-note">L'adresse e-mail n'est pas obligatoire pour créer un compte.</p>
+  </div>
+</div>
+
 <!-- INTRO -->
 <div id="intro">
 
@@ -822,6 +887,9 @@ right:12px;
 <!-- SITE -->
 <div id="site">
 
+  <!-- ACCÈS AU COMPTE -->
+  <button class="account-entry" id="accountEntry" onclick="openAccountEntry()">Se connecter</button>
+
   <!-- FERMER -->
   <button class="close-site" onclick="closeSite()" title="Fermer">
     ×
@@ -856,7 +924,7 @@ right:12px;
           <button class="secondary-btn" onclick="goPage(2)">
             Mes réseaux
           </button>
-          <button class="secondary-btn" onclick="goPage(6)">Espace membres</button>
+          <button class="secondary-btn" id="homeMemberButton" onclick="goPage(7)">Espace membres</button>
 
         </div>
 
@@ -1088,27 +1156,42 @@ right:12px;
     </section>
 
     <section class="page" id="page6">
+      <h1>Le <span class="blue">classement</span></h1>
+      <div class="text-card">
+        <p style="text-align:center">Découvre les membres qui cumulent le plus de points sur GabsHub.</p>
+        <div id="publicLeaderboardList" class="member-list" style="margin-top:18px">Chargement du classement…</div>
+        <p style="text-align:center;margin-top:22px">Tu veux apparaître dans le classement et gagner des points ? Crée ton compte ou connecte-toi !</p>
+        <div class="home-buttons">
+          <button class="primary-btn" onclick="openAccountEntry('signup')">Créer un compte</button>
+          <button class="secondary-btn" onclick="openAccountEntry('login')">Se connecter</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page7">
       <h1>Espace <span class="blue">membres</span></h1>
       <div class="member-panel">
         <div id="memberWelcome"><h2>Bienvenue dans la communauté GabsHub</h2><p>Connecte-toi ou crée ton compte pour participer, proposer des idées et suivre tes points.</p></div>
-        <div class="member-auth-grid">
-          <div class="member-card">
-            <h3>Connexion</h3>
-            <input id="loginEmail" type="email" placeholder="Adresse e-mail" autocomplete="email">
-            <input id="loginPassword" type="password" placeholder="Mot de passe" autocomplete="current-password">
-            <button class="primary-btn" onclick="memberLogin()">Se connecter</button>
-          </div>
-          <div class="member-card">
-            <h3>Créer un compte</h3>
-            <input id="signupUsername" maxlength="20" placeholder="Pseudo (3 à 20 caractères)">
-            <input id="signupEmail" type="email" placeholder="Adresse e-mail" autocomplete="email">
-            <input id="signupPassword" type="password" minlength="8" placeholder="Mot de passe (8 caractères minimum)" autocomplete="new-password">
-            <button class="primary-btn" onclick="memberSignup()">Créer mon compte</button>
-          </div>
+        <div class="member-auth-grid" hidden>
+          <div class="member-card"><h3>Connexion requise</h3><p>Connecte-toi depuis l'écran d'accueil pour accéder à ton espace membre.</p></div>
         </div>
         <p id="memberMessage" class="member-message" aria-live="polite"></p>
         <div id="memberDashboard" hidden>
           <div class="member-toolbar"><div><h2 id="memberName">Mon espace</h2><p id="memberStats"></p></div><button class="secondary-btn" onclick="memberLogout()">Déconnexion</button></div>
+          <div class="member-card">
+            <h3>Paramètres de mon compte</h3>
+            <label for="settingsUsername">Modifier mon pseudo</label>
+            <input id="settingsUsername" maxlength="20" placeholder="Nouveau pseudo (3 à 20 caractères)">
+            <button class="primary-btn" onclick="saveMemberUsername()">Enregistrer le pseudo</button>
+            <label for="settingsPassword" style="display:block;margin-top:18px">Modifier mon mot de passe</label>
+            <input id="settingsPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" placeholder="Nouveau mot de passe (8 caractères minimum)">
+            <button class="primary-btn" onclick="saveMemberPassword()">Modifier le mot de passe</button>
+            <label for="settingsEmail" style="display:block;margin-top:18px">Adresse e-mail de contact (facultative et privée)</label>
+            <input id="settingsEmail" type="email" maxlength="254" autocomplete="email" placeholder="Adresse e-mail (facultatif)">
+            <button class="primary-btn" onclick="saveMemberContactEmail()">Enregistrer l'e-mail</button>
+            <p class="auth-gate-note">L'e-mail reste privé. Il sert uniquement de contact et ne permet pas encore de récupérer un mot de passe oublié.</p>
+            <p id="settingsMessage" class="member-message" aria-live="polite"></p>
+          </div>
           <div class="member-grid">
             <div class="member-card"><h3>Proposer une idée</h3><input id="ideaTitle" maxlength="100" placeholder="Titre de ton idée"><textarea id="ideaDescription" maxlength="1500" placeholder="Décris ton idée (10 caractères minimum)"></textarea><button class="primary-btn" onclick="submitIdea()">Envoyer mon idée</button></div>
             <div class="member-card"><h3>Proposer une collaboration</h3><input id="collabHandle" maxlength="60" placeholder="Pseudo du créateur"><input id="collabPlatform" placeholder="Plateforme (YouTube, TikTok…)"><input id="collabUrl" type="url" placeholder="Lien de chaîne (facultatif)"><textarea id="collabProposal" maxlength="2000" placeholder="Présente ta proposition"></textarea><button class="primary-btn" onclick="submitCollab()">Envoyer</button></div>
@@ -1209,24 +1292,72 @@ let isGabsHubAdmin = false;
 function memberMessage(text, good=false){
  const el=document.getElementById("memberMessage"); el.textContent=text; el.style.color=good?"#7ed7a3":"#ff9b9b";
 }
-async function memberSignup(){
- const username=document.getElementById("signupUsername").value.trim();
- const email=document.getElementById("signupEmail").value.trim();
- const password=document.getElementById("signupPassword").value;
- if(username.length<3||username.length>20){memberMessage("Le pseudo doit contenir entre 3 et 20 caractères.");return;}
- if(password.length<8){memberMessage("Choisis un mot de passe de 8 caractères minimum.");return;}
- const {data,error}=await sb.auth.signUp({email,password,options:{data:{username}}});
- if(error){memberMessage(error.message);return;}
- memberMessage("Compte créé. Vérifie ta boîte mail pour confirmer ton adresse, puis connecte-toi.",true);
+function gateMessage(text,good=false){
+ const el=document.getElementById("gateMessage");el.textContent=text;el.style.color=good?"#7ed7a3":"#ff9b9b";
 }
-async function memberLogin(){
- const email=document.getElementById("loginEmail").value.trim();
- const password=document.getElementById("loginPassword").value;
- const {data,error}=await sb.auth.signInWithPassword({email,password});
- if(error){memberMessage(error.message);return;}
- currentMember=data.user; await loadMemberArea(); memberMessage("Connexion réussie.",true);
+function showGateChoices(){
+ document.getElementById("authGateChoices").hidden=false;
+ document.getElementById("gateSignupForm").classList.remove("active");
+ document.getElementById("gateLoginForm").classList.remove("active");
+ gateMessage("");
 }
-async function memberLogout(){await sb.auth.signOut();currentMember=null;isGabsHubAdmin=false;document.getElementById("memberDashboard").hidden=true;document.querySelector(".member-auth-grid").hidden=false;memberMessage("Tu es déconnecté.",true);}
+function showGateForm(which){
+ document.getElementById("authGateChoices").hidden=true;
+ document.getElementById("gateSignupForm").classList.toggle("active",which==="signup");
+ document.getElementById("gateLoginForm").classList.toggle("active",which==="login");
+ gateMessage("");
+}
+function continueAsGuest(){
+ document.getElementById("authGate").hidden=true;
+ guestMode=true;
+ updateNavigationAccess();
+ document.getElementById("intro").style.display="flex";
+}
+function openAccountEntry(which){
+ if(currentMember){goPage(7);return;}
+ document.getElementById("authGate").hidden=false;
+ if(which==="signup"||which==="login")showGateForm(which);else showGateChoices();
+}
+async function completeMemberAuth(data,successText){
+ if(!data?.access_token||!data?.refresh_token)throw new Error("Session de connexion indisponible.");
+ const {data:sessionData,error}=await sb.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
+ if(error)throw error;
+ currentMember=sessionData.user;
+ guestMode=false;
+ document.getElementById("authGate").hidden=true;
+ document.getElementById("intro").style.display="flex";
+ await loadMemberArea();
+ memberMessage(successText,true);
+ updateNavigationAccess();
+ if(document.getElementById("site").classList.contains("visible"))goPage(7);
+}
+async function gateSignup(){
+ const username=document.getElementById("gateSignupUsername").value.trim();
+ const password=document.getElementById("gateSignupPassword").value;
+ if(!/^[A-Za-z0-9_.-]{3,20}$/.test(username)){gateMessage("Le pseudo doit contenir 3 à 20 caractères : lettres, chiffres, point, tiret ou underscore.");return;}
+ if(password.length<8||password.length>72){gateMessage("Le mot de passe doit contenir entre 8 et 72 caractères.");return;}
+ gateMessage("Création du compte…");
+ const {data,error}=await sb.functions.invoke("gabhub-member-auth",{body:{action:"signup",username,password}});
+ if(error||data?.error){gateMessage(data?.error||"La création du compte a échoué.");return;}
+ try{await completeMemberAuth(data,"Compte créé et connexion réussie !");}
+ catch(e){gateMessage("Compte créé, mais la connexion automatique a échoué. Essaie de te connecter.");}
+}
+async function gateLogin(){
+ const username=document.getElementById("gateLoginUsername").value.trim();
+ const password=document.getElementById("gateLoginPassword").value;
+ if(!username||!password){gateMessage("Saisis ton pseudo et ton mot de passe.");return;}
+ gateMessage("Connexion en cours…");
+ const {data,error}=await sb.functions.invoke("gabhub-member-auth",{body:{action:"login",username,password}});
+ if(error||data?.error){gateMessage(data?.error||"Pseudo ou mot de passe incorrect.");return;}
+ try{await completeMemberAuth(data,"Connexion réussie !");}
+ catch(e){gateMessage("La connexion n'a pas pu être finalisée. Réessaie.");}
+}
+async function memberLogout(){
+ await sb.auth.signOut();currentMember=null;isGabsHubAdmin=false;guestMode=true;
+ document.getElementById("memberDashboard").hidden=true;
+ memberMessage("Tu es déconnecté.",true);
+ updateNavigationAccess();goPage(0);
+}
 async function loadMemberArea(){
  const {data:{user}}=await sb.auth.getUser(); currentMember=user;
  if(!user)return;
@@ -1237,7 +1368,9 @@ async function loadMemberArea(){
  document.getElementById("memberName").textContent=profile?.username||"Membre";
  document.getElementById("memberStats").textContent="Points : "+(profile?.points||0)+" • Membre depuis "+(profile?.created_at?new Date(profile.created_at).toLocaleDateString("fr-FR"):"aujourd'hui");
  isGabsHubAdmin=user.app_metadata?.gabhub_admin===true;
- await Promise.all([loadIdeas(),loadEvents(),loadLeaderboard(),loadNews(),loadNotifications(),loadMyCollabs(),loadMyTickets()]);
+ guestMode=false;
+ updateNavigationAccess();
+ await Promise.all([loadIdeas(),loadEvents(),loadLeaderboard(),loadNews(),loadNotifications(),loadMyCollabs(),loadMyTickets(),loadMemberSettings()]);
  if(isGabsHubAdmin) loadAdminData();
 }
 function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -1265,6 +1398,48 @@ async function loadLeaderboard(){
  (ledger||[]).filter(x=>new Date(x.created_at)>=monday).forEach(x=>weekly[x.user_id]=(weekly[x.user_id]||0)+x.points);
  const {data:users}=await sb.from("profiles").select("id,username,points").order("points",{ascending:false}).limit(30);
  document.getElementById("leaderboardList").innerHTML=(users||[]).map((u,i)=>'<div class="member-item">#'+(i+1)+' <strong>'+safeText(u.username)+'</strong><p>'+u.points+' point(s) au total • '+(weekly[u.id]||0)+' cette semaine</p></div>').join("")||"Le classement apparaîtra bientôt.";
+}
+async function loadPublicLeaderboard(){
+ const {data,error}=await sb.from("profiles").select("username,points").order("points",{ascending:false}).limit(30);
+ const target=document.getElementById("publicLeaderboardList");
+ if(error){target.textContent="Le classement est momentanément indisponible.";return;}
+ target.innerHTML=(data||[]).map((u,i)=>'<div class="member-item">#'+(i+1)+' <strong>'+safeText(u.username)+'</strong><p>'+u.points+' point(s)</p></div>').join("")||"Le classement apparaîtra bientôt.";
+}
+async function loadMemberSettings(){
+ if(!currentMember)return;
+ const [{data:profile},{data:settings}]=await Promise.all([
+  sb.from("profiles").select("username").eq("id",currentMember.id).maybeSingle(),
+  sb.from("member_settings").select("contact_email").eq("user_id",currentMember.id).maybeSingle()
+ ]);
+ document.getElementById("settingsUsername").value=profile?.username||"";
+ document.getElementById("settingsEmail").value=settings?.contact_email||"";
+}
+function settingsMessage(text,good=false){
+ const el=document.getElementById("settingsMessage");el.textContent=text;el.style.color=good?"#7ed7a3":"#ff9b9b";
+}
+async function saveMemberUsername(){
+ const username=document.getElementById("settingsUsername").value.trim();
+ if(!/^[A-Za-z0-9_.-]{3,20}$/.test(username)){settingsMessage("Le pseudo doit contenir 3 à 20 caractères : lettres, chiffres, point, tiret ou underscore.");return;}
+ const {data,error}=await sb.from("profiles").update({username}).eq("id",currentMember.id).select("username").single();
+ if(error){settingsMessage(error.code==="23505"?"Ce pseudo est déjà utilisé.":error.message);return;}
+ document.getElementById("memberName").textContent=data.username;
+ settingsMessage("Ton pseudo a été modifié.",true);
+ updateNavigationAccess();
+}
+async function saveMemberPassword(){
+ const password=document.getElementById("settingsPassword").value;
+ if(password.length<8||password.length>72){settingsMessage("Le mot de passe doit contenir entre 8 et 72 caractères.");return;}
+ const {error}=await sb.auth.updateUser({password});
+ if(error){settingsMessage(error.message);return;}
+ document.getElementById("settingsPassword").value="";
+ settingsMessage("Ton mot de passe a été modifié.",true);
+}
+async function saveMemberContactEmail(){
+ const email=document.getElementById("settingsEmail").value.trim();
+ if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){settingsMessage("Vérifie le format de ton adresse e-mail.");return;}
+ const {error}=await sb.from("member_settings").upsert({user_id:currentMember.id,contact_email:email||null,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+ if(error){settingsMessage("Impossible d'enregistrer l'adresse e-mail : "+error.message);return;}
+ settingsMessage(email?"Adresse e-mail de contact enregistrée en privé.":"Adresse e-mail de contact effacée.",true);
 }
 async function loadNews(){const {data}=await sb.from("news").select("title,body,created_at").eq("published",true).order("created_at",{ascending:false}).limit(10);document.getElementById("newsList").innerHTML=(data||[]).map(n=>'<div class="member-item"><strong>'+safeText(n.title)+'</strong><p>'+safeText(n.body)+'</p><small>'+new Date(n.created_at).toLocaleDateString("fr-FR")+'</small></div>').join("")||"Aucune actualité pour le moment.";}
 async function loadNotifications(){const {data}=await sb.from("notifications").select("*").order("created_at",{ascending:false}).limit(15);document.getElementById("memberNotifications").innerHTML=(data||[]).map(n=>'<div class="member-item"><strong>'+safeText(n.title)+'</strong><p>'+safeText(n.message)+'</p><small>'+new Date(n.created_at).toLocaleString("fr-FR")+'</small></div>').join("")||"Aucune notification.";}
@@ -1461,7 +1636,7 @@ closeVideo();
 /* PAGES */
 
 const pageNames=[
-"Accueil","Mes vidéos","Mes réseaux","À propos","Mon histoire","Contact","Espace membres"
+"Accueil","Mes vidéos","Mes réseaux","À propos","Mon histoire","Contact","Classement","Espace membres"
 ];
 
 let currentPage=0;
@@ -1476,29 +1651,38 @@ dot.onclick=()=>goPage(index);
 dotsContainer.appendChild(dot);
 });
 
+function allowedPageIndices(){
+ return currentMember||isGabsHubAdmin?[0,1,2,3,4,5,6,7]:[0,1,2,3,5,6];
+}
+function updateNavigationAccess(){
+ const allowed=allowedPageIndices();
+ document.querySelectorAll(".dot").forEach((dot,i)=>{
+  dot.style.display=allowed.includes(i)?"block":"none";
+  dot.classList.toggle("active",i===currentPage);
+ });
+ const memberButton=document.getElementById("homeMemberButton");
+ if(memberButton)memberButton.style.display=(currentMember||isGabsHubAdmin)?"inline-block":"none";
+ const accountButton=document.getElementById("accountEntry");
+ if(accountButton)accountButton.textContent=(currentMember||isGabsHubAdmin)?"Mon espace":"Se connecter / créer un compte";
+}
 function goPage(index){
-
-if(index<0||index>=pageNames.length)return;
-
-currentPage=index;
-
-document.querySelectorAll(".page").forEach((page,i)=>{
-page.classList.toggle("active",i===index);
-});
-
-document.querySelectorAll(".dot").forEach((dot,i)=>{
-dot.classList.toggle("active",i===index);
-});
-
-document.querySelector(".content").scrollTop=0;
+ if(index<0||index>=pageNames.length)return;
+ if(!allowedPageIndices().includes(index)){
+  openAccountEntry("login");return;
+ }
+ currentPage=index;
+ document.querySelectorAll(".page").forEach((page,i)=>page.classList.toggle("active",i===index));
+ document.querySelectorAll(".dot").forEach((dot,i)=>dot.classList.toggle("active",i===index));
+ document.querySelector(".content").scrollTop=0;
+ if(index===6)loadPublicLeaderboard();
 }
-
 function nextPage(){
-goPage((currentPage+1)%pageNames.length);
+ const allowed=allowedPageIndices(),position=allowed.indexOf(currentPage);
+ goPage(allowed[(position+1+allowed.length)%allowed.length]);
 }
-
 function previousPage(){
-goPage((currentPage-1+pageNames.length)%pageNames.length);
+ const allowed=allowedPageIndices(),position=allowed.indexOf(currentPage);
+ goPage(allowed[(position-1+allowed.length)%allowed.length]);
 }
 
 /* COMPTE À REBOURS — HEURE DE PARIS */
@@ -1605,9 +1789,21 @@ if(event.key==="Escape")closeSite();
 
 /* ADMIN DEMO REMOVED: secure server-side code validation */
 
+let guestMode=true;
 goPage(0);
-sb.auth.getSession().then(({data})=>{if(data.session)loadMemberArea();});
-sb.auth.onAuthStateChange((_event,session)=>{if(session)loadMemberArea();else if(document.getElementById("memberDashboard")){document.getElementById("memberDashboard").hidden=true;document.querySelector(".member-auth-grid").hidden=false;}});
+updateNavigationAccess();
+sb.auth.getSession().then(({data})=>{
+ if(data.session){document.getElementById("authGate").hidden=true;loadMemberArea();}
+});
+sb.auth.onAuthStateChange((_event,session)=>{
+ if(session){loadMemberArea();}
+ else{
+  currentMember=null;isGabsHubAdmin=false;guestMode=true;
+  const dashboard=document.getElementById("memberDashboard");
+  if(dashboard)dashboard.hidden=true;
+  updateNavigationAccess();
+ }
+});
 
 </script>
 
