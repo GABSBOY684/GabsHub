@@ -743,6 +743,31 @@ right:12px;
 
 }
 
+
+/* ESPACE MEMBRES */
+.member-panel{max-width:1000px;margin:24px auto 70px}
+.member-auth-grid,.member-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px;margin:18px 0}
+.member-card{background:#0b172b;border:1px solid #1d416b;border-radius:16px;padding:20px;margin:14px 0}
+.member-card h3{margin-bottom:12px;color:#a9d5ff}
+.member-card input,.member-card textarea{display:block;width:100%;margin:9px 0;padding:12px;border:1px solid #24446a;border-radius:9px;background:#030816;color:white;font:inherit}
+.member-card textarea{min-height:90px;resize:vertical}
+.member-message{min-height:22px;color:#9ccfff;margin:12px 0}
+.member-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#0b172b;border:1px solid #1d416b;border-radius:16px;padding:18px}
+.member-list{display:grid;gap:10px}
+.member-item{padding:12px;border-radius:10px;background:#071226;border:1px solid #203957}
+.member-item p{margin:6px 0;color:#c5d5e8;white-space:pre-wrap;overflow-wrap:anywhere}
+.member-item small{color:#8ba8c9}
+.member-item button{margin:5px 5px 0 0;padding:7px 10px;border:0;border-radius:8px;background:#167fe0;color:white;cursor:pointer}
+.member-toolbar button,.member-card button{cursor:pointer}
+.admin-launch{position:fixed;left:10px;bottom:9px;z-index:80;border:1px solid #28476b;background:#08152a;color:#8da9c9;border-radius:14px;padding:5px 9px;font-size:10px;opacity:.65}
+.admin-launch:hover{opacity:1;color:white}
+.admin-box{max-height:90vh;overflow:auto}
+.admin-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+.admin-tools input,.admin-tools textarea,.admin-tools select{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #24446a;background:#030816;color:white}
+.admin-tools textarea{min-height:80px}
+.admin-tools button{margin:4px;padding:8px 10px}
+@media(max-width:700px){.member-panel{margin-bottom:100px}.member-card{padding:15px}.admin-launch{bottom:4px;left:5px}}
+
 </style>
 </head>
 
@@ -831,6 +856,7 @@ right:12px;
           <button class="secondary-btn" onclick="goPage(2)">
             Mes réseaux
           </button>
+          <button class="secondary-btn" onclick="goPage(6)">Espace membres</button>
 
         </div>
 
@@ -1061,6 +1087,45 @@ right:12px;
 
     </section>
 
+    <section class="page" id="page6">
+      <h1>Espace <span class="blue">membres</span></h1>
+      <div class="member-panel">
+        <div id="memberWelcome"><h2>Bienvenue dans la communauté GabsHub</h2><p>Connecte-toi ou crée ton compte pour participer, proposer des idées et suivre tes points.</p></div>
+        <div class="member-auth-grid">
+          <div class="member-card">
+            <h3>Connexion</h3>
+            <input id="loginEmail" type="email" placeholder="Adresse e-mail" autocomplete="email">
+            <input id="loginPassword" type="password" placeholder="Mot de passe" autocomplete="current-password">
+            <button class="primary-btn" onclick="memberLogin()">Se connecter</button>
+          </div>
+          <div class="member-card">
+            <h3>Créer un compte</h3>
+            <input id="signupUsername" maxlength="20" placeholder="Pseudo (3 à 20 caractères)">
+            <input id="signupEmail" type="email" placeholder="Adresse e-mail" autocomplete="email">
+            <input id="signupPassword" type="password" minlength="8" placeholder="Mot de passe (8 caractères minimum)" autocomplete="new-password">
+            <button class="primary-btn" onclick="memberSignup()">Créer mon compte</button>
+          </div>
+        </div>
+        <p id="memberMessage" class="member-message" aria-live="polite"></p>
+        <div id="memberDashboard" hidden>
+          <div class="member-toolbar"><div><h2 id="memberName">Mon espace</h2><p id="memberStats"></p></div><button class="secondary-btn" onclick="memberLogout()">Déconnexion</button></div>
+          <div class="member-grid">
+            <div class="member-card"><h3>Proposer une idée</h3><input id="ideaTitle" maxlength="100" placeholder="Titre de ton idée"><textarea id="ideaDescription" maxlength="1500" placeholder="Décris ton idée (10 caractères minimum)"></textarea><button class="primary-btn" onclick="submitIdea()">Envoyer mon idée</button></div>
+            <div class="member-card"><h3>Proposer une collaboration</h3><input id="collabHandle" maxlength="60" placeholder="Pseudo du créateur"><input id="collabPlatform" placeholder="Plateforme (YouTube, TikTok…)"><input id="collabUrl" type="url" placeholder="Lien de chaîne (facultatif)"><textarea id="collabProposal" maxlength="2000" placeholder="Présente ta proposition"></textarea><button class="primary-btn" onclick="submitCollab()">Envoyer</button></div>
+            <div class="member-card"><h3>Demander de l'aide</h3><input id="ticketSubject" maxlength="120" placeholder="Sujet"><textarea id="ticketBody" maxlength="4000" placeholder="Explique ce dont tu as besoin"></textarea><button class="primary-btn" onclick="submitTicket()">Envoyer la demande</button></div>
+            <div class="member-card"><h3>Mes notifications</h3><div id="memberNotifications" class="member-list">Aucune notification.</div></div>
+          </div>
+          <div class="member-card"><h3>Idées de la communauté</h3><div id="ideasList" class="member-list">Chargement…</div></div>
+          <div class="member-card"><h3>Événements et concours</h3><div id="eventsList" class="member-list">Chargement…</div></div>
+          <div class="member-card"><h3>Classement des membres</h3><div id="leaderboardList" class="member-list">Chargement…</div></div>
+          <div class="member-card"><h3>Actualités GabsHub</h3><div id="newsList" class="member-list">Aucune actualité pour le moment.</div></div>
+          <div class="member-card"><h3>Mes propositions de collaboration</h3><div id="myCollabs" class="member-list">Aucune proposition.</div></div>
+          <div class="member-card"><h3>Mes demandes d'aide</h3><div id="myTickets" class="member-list">Aucune demande.</div></div>
+        </div>
+      </div>
+    </section>
+
+
   </div>
 
   <!-- FLECHES -->
@@ -1103,32 +1168,138 @@ right:12px;
 
 </div>
 
-<!-- ADMIN DEMO -->
+<!-- ADMINISTRATION SECURISEE -->
+<button class="admin-launch" onclick="openAdmin()">Admin</button>
 <div class="admin" id="admin">
-
   <div class="admin-box">
-
-    <h2>GabsHub – Admin</h2>
-
-    <p>Mode démonstration</p>
-
-    <input type="password" id="adminPassword"
-      placeholder="Mot de passe">
-
-    <button onclick="checkAdmin()">Connexion</button>
-
-    <p class="admin-message" id="adminMessage"></p>
-
-    <button style="margin-top:15px;background:#283954"
-      onclick="closeAdmin()">
-      Fermer
-    </button>
-
+    <h2>GabsHub – Administration</h2>
+    <p>Connecte-toi à ton compte membre, puis saisis le code secret.</p>
+    <input type="password" id="adminPassword" placeholder="Code secret administrateur" autocomplete="off">
+    <button onclick="checkAdmin()">Vérifier le code</button>
+    <p class="admin-message" id="adminMessage" aria-live="polite"></p>
+    <div id="adminDashboard" hidden>
+      <h3>Tableau de bord</h3>
+      <div class="admin-tools">
+        <div class="member-card"><h3>Publier un événement / concours</h3><input id="adminEventTitle" placeholder="Titre"><textarea id="adminEventDescription" placeholder="Description"></textarea><input id="adminEventPrize" placeholder="Récompense (facultatif)"><input id="adminEventStart" type="datetime-local"><input id="adminEventEnd" type="datetime-local"><select id="adminEventKind"><option value="event">Événement</option><option value="contest">Concours</option></select><button onclick="adminCreateEvent()">Publier</button></div>
+        <div class="member-card"><h3>Publier une actualité</h3><input id="adminNewsTitle" placeholder="Titre"><textarea id="adminNewsBody" placeholder="Actualité"></textarea><button onclick="adminCreateNews()">Publier</button></div>
+      </div>
+      <div class="member-card"><h3>Modération des idées</h3><div id="adminIdeas" class="member-list"></div></div>
+      <div class="member-card"><h3>Collaborations reçues</h3><div id="adminCollabs" class="member-list"></div></div>
+      <div class="member-card"><h3>Demandes d'assistance</h3><div id="adminTickets" class="member-list"></div></div>
+      <div class="member-card"><h3>Participations aux concours</h3><div id="adminParticipants" class="member-list"></div></div>
+      <button onclick="previewSiteAsAdmin()">Prévisualiser le site avant le lancement</button>
+    </div>
+    <button style="margin-top:15px;background:#283954" onclick="closeAdmin()">Fermer</button>
   </div>
-
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+
+const SUPABASE_URL = "https://nbqhdskmcvmkowmpiado.supabase.co";
+const SUPABASE_KEY = "sb_publishable_O5abUWEAiER_5nYBiQH3ig_ACWEhVxq";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let currentMember = null;
+let isGabsHubAdmin = false;
+
+/* ESPACE MEMBRES */
+function memberMessage(text, good=false){
+ const el=document.getElementById("memberMessage"); el.textContent=text; el.style.color=good?"#7ed7a3":"#ff9b9b";
+}
+async function memberSignup(){
+ const username=document.getElementById("signupUsername").value.trim();
+ const email=document.getElementById("signupEmail").value.trim();
+ const password=document.getElementById("signupPassword").value;
+ if(username.length<3||username.length>20){memberMessage("Le pseudo doit contenir entre 3 et 20 caractères.");return;}
+ if(password.length<8){memberMessage("Choisis un mot de passe de 8 caractères minimum.");return;}
+ const {data,error}=await sb.auth.signUp({email,password,options:{data:{username}}});
+ if(error){memberMessage(error.message);return;}
+ memberMessage("Compte créé. Vérifie ta boîte mail pour confirmer ton adresse, puis connecte-toi.",true);
+}
+async function memberLogin(){
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
+ const {data,error}=await sb.auth.signInWithPassword({email,password});
+ if(error){memberMessage(error.message);return;}
+ currentMember=data.user; await loadMemberArea(); memberMessage("Connexion réussie.",true);
+}
+async function memberLogout(){await sb.auth.signOut();currentMember=null;isGabsHubAdmin=false;document.getElementById("memberDashboard").hidden=true;document.querySelector(".member-auth-grid").hidden=false;memberMessage("Tu es déconnecté.",true);}
+async function loadMemberArea(){
+ const {data:{user}}=await sb.auth.getUser(); currentMember=user;
+ if(!user)return;
+ const {data:profile}=await sb.from("profiles").select("username,points,created_at").eq("id",user.id).maybeSingle();
+ document.querySelector(".member-auth-grid").hidden=true;
+ document.getElementById("memberDashboard").hidden=false;
+ document.getElementById("memberWelcome").innerHTML="<h2>Ton espace membre</h2><p>Ton compte GabsHub est connecté.</p>";
+ document.getElementById("memberName").textContent=profile?.username||"Membre";
+ document.getElementById("memberStats").textContent="Points : "+(profile?.points||0)+" • Membre depuis "+(profile?.created_at?new Date(profile.created_at).toLocaleDateString("fr-FR"):"aujourd'hui");
+ isGabsHubAdmin=user.app_metadata?.gabhub_admin===true;
+ await Promise.all([loadIdeas(),loadEvents(),loadLeaderboard(),loadNews(),loadNotifications(),loadMyCollabs(),loadMyTickets()]);
+ if(isGabsHubAdmin) loadAdminData();
+}
+function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function submitIdea(){
+ const title=document.getElementById("ideaTitle").value.trim(),description=document.getElementById("ideaDescription").value.trim();
+ if(title.length<4||description.length<10){memberMessage("Ajoute un titre et une description plus détaillée.");return;}
+ const {error}=await sb.from("ideas").insert({user_id:currentMember.id,title,description});
+ memberMessage(error?error.message:"Ton idée a été envoyée !",!error);if(!error){document.getElementById("ideaTitle").value="";document.getElementById("ideaDescription").value="";loadIdeas();}
+}
+async function loadIdeas(){
+ const {data}=await sb.from("ideas").select("id,title,description,status,created_at").order("created_at",{ascending:false}).limit(40);
+ const {data:votes}=await sb.from("idea_votes").select("idea_id");
+ const counts={};(votes||[]).forEach(v=>counts[v.idea_id]=(counts[v.idea_id]||0)+1);
+ document.getElementById("ideasList").innerHTML=(data||[]).map(x=>'<div class="member-item"><strong>'+safeText(x.title)+'</strong><p>'+safeText(x.description)+'</p><small>Statut : '+safeText(x.status)+' • '+(counts[x.id]||0)+' vote(s)</small><br><button onclick="voteIdea(\''+x.id+'\')">Voter</button></div>').join("")||"Aucune idée pour le moment.";
+}
+async function voteIdea(id){const {error}=await sb.from("idea_votes").insert({idea_id:id,user_id:currentMember.id});memberMessage(error?(error.code==="23505"?"Tu as déjà voté pour cette idée.":error.message):"Vote enregistré.",!error);loadIdeas();}
+async function loadEvents(){
+ const {data}=await sb.from("events").select("*").eq("status","published").order("starts_at",{ascending:true});
+ document.getElementById("eventsList").innerHTML=(data||[]).map(e=>'<div class="member-item"><strong>'+safeText(e.title)+'</strong><p>'+safeText(e.description)+'</p><small>'+safeText(e.kind==='contest'?'Concours':'Événement')+(e.prize?' • Récompense : '+safeText(e.prize):'')+'</small><br><button onclick="joinEvent(\''+e.id+'\')">Participer</button></div>').join("")||"Aucun événement publié.";
+}
+async function joinEvent(id){const {error}=await sb.from("event_participants").insert({event_id:id,user_id:currentMember.id});memberMessage(error?(error.code==="23505"?"Tu participes déjà à cet événement.":error.message):"Participation enregistrée !",!error);}
+async function loadLeaderboard(){
+ const [{data:profiles},{data:ledger}]=await Promise.all([sb.from("profiles").select("username,points").order("points",{ascending:false}).limit(30),sb.from("points_ledger").select("user_id,points,created_at")]);
+ const weekly={};const now=new Date();const monday=new Date(now);monday.setHours(0,0,0,0);monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
+ (ledger||[]).filter(x=>new Date(x.created_at)>=monday).forEach(x=>weekly[x.user_id]=(weekly[x.user_id]||0)+x.points);
+ const {data:users}=await sb.from("profiles").select("id,username,points").order("points",{ascending:false}).limit(30);
+ document.getElementById("leaderboardList").innerHTML=(users||[]).map((u,i)=>'<div class="member-item">#'+(i+1)+' <strong>'+safeText(u.username)+'</strong><p>'+u.points+' point(s) au total • '+(weekly[u.id]||0)+' cette semaine</p></div>').join("")||"Le classement apparaîtra bientôt.";
+}
+async function loadNews(){const {data}=await sb.from("news").select("title,body,created_at").eq("published",true).order("created_at",{ascending:false}).limit(10);document.getElementById("newsList").innerHTML=(data||[]).map(n=>'<div class="member-item"><strong>'+safeText(n.title)+'</strong><p>'+safeText(n.body)+'</p><small>'+new Date(n.created_at).toLocaleDateString("fr-FR")+'</small></div>').join("")||"Aucune actualité pour le moment.";}
+async function loadNotifications(){const {data}=await sb.from("notifications").select("*").order("created_at",{ascending:false}).limit(15);document.getElementById("memberNotifications").innerHTML=(data||[]).map(n=>'<div class="member-item"><strong>'+safeText(n.title)+'</strong><p>'+safeText(n.message)+'</p><small>'+new Date(n.created_at).toLocaleString("fr-FR")+'</small></div>').join("")||"Aucune notification.";}
+async function submitCollab(){const creator_handle=document.getElementById("collabHandle").value.trim(),platform=document.getElementById("collabPlatform").value.trim(),proposal=document.getElementById("collabProposal").value.trim(),channel_url=document.getElementById("collabUrl").value.trim();if(creator_handle.length<2||platform.length<2||proposal.length<10){memberMessage("Complète le pseudo, la plateforme et ta proposition.");return;}const {error}=await sb.from("collaborations").insert({user_id:currentMember.id,creator_handle,platform,proposal,channel_url:channel_url||null});memberMessage(error?error.message:"Proposition envoyée en privé à l'équipe.",!error);if(!error)loadMyCollabs();}
+async function loadMyCollabs(){const {data}=await sb.from("collaborations").select("creator_handle,platform,status,created_at").order("created_at",{ascending:false});document.getElementById("myCollabs").innerHTML=(data||[]).map(c=>'<div class="member-item"><strong>'+safeText(c.creator_handle)+' • '+safeText(c.platform)+'</strong><p>Statut : '+safeText(c.status)+'</p></div>').join("")||"Aucune proposition.";}
+async function submitTicket(){const subject=document.getElementById("ticketSubject").value.trim(),body=document.getElementById("ticketBody").value.trim();if(subject.length<3||body.length<5){memberMessage("Ajoute un sujet et explique ta demande.");return;}const {data,error}=await sb.from("support_tickets").insert({user_id:currentMember.id,subject}).select("id").single();if(error){memberMessage(error.message);return;}const {error:msgError}=await sb.from("support_messages").insert({ticket_id:data.id,sender_id:currentMember.id,body});memberMessage(msgError?msgError.message:"Demande envoyée. Tu peux suivre son état dans ton espace.",!msgError);loadMyTickets();}
+async function loadMyTickets(){const {data}=await sb.from("support_tickets").select("id,subject,status,created_at").order("created_at",{ascending:false});document.getElementById("myTickets").innerHTML=(data||[]).map(t=>'<div class="member-item"><strong>'+safeText(t.subject)+'</strong><p>Statut : '+safeText(t.status)+'</p></div>').join("")||"Aucune demande.";}
+/* ADMIN */
+function openAdmin(){document.getElementById("admin").classList.add("open");}
+async function checkAdmin(){
+ const message=document.getElementById("adminMessage"),code=document.getElementById("adminPassword").value;
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session){message.textContent="Connecte-toi d'abord dans l'espace membres.";return;}
+ const {data,error}=await sb.functions.invoke("gabhub-admin-login",{body:{code}});
+ if(error){message.textContent=error.message||"Vérification impossible.";return;}
+ if(data?.error){message.textContent=data.error;return;}
+ message.textContent="Code accepté. Actualisation de la session…";
+ await sb.auth.refreshSession();const {data:{user}}=await sb.auth.getUser();isGabsHubAdmin=user?.app_metadata?.gabhub_admin===true;
+ if(!isGabsHubAdmin){message.textContent="La session administrateur n'a pas été activée.";return;}
+ document.getElementById("adminPassword").value="";document.getElementById("adminDashboard").hidden=false;message.textContent="Accès administrateur confirmé.";loadAdminData();
+}
+async function loadAdminData(){
+ const {data:ideas}=await sb.from("ideas").select("*").order("created_at",{ascending:false}).limit(50);
+ document.getElementById("adminIdeas").innerHTML=(ideas||[]).map(x=>'<div class="member-item"><strong>'+safeText(x.title)+'</strong><p>'+safeText(x.description)+'</p><select id="idea-status-'+x.id+'"><option value="pending">En attente</option><option value="accepted">Acceptée</option><option value="refused">Refusée</option><option value="in_progress">En cours</option><option value="completed">Terminée</option></select><button onclick="adminSetIdea(\''+x.id+'\')">Enregistrer</button></div>').join("")||"Aucune idée.";
+ const {data:collabs}=await sb.from("collaborations").select("*").order("created_at",{ascending:false}).limit(50);
+ document.getElementById("adminCollabs").innerHTML=(collabs||[]).map(x=>'<div class="member-item"><strong>'+safeText(x.creator_handle)+' • '+safeText(x.platform)+'</strong><p>'+safeText(x.proposal)+'</p><select id="collab-status-'+x.id+'"><option value="pending">En attente</option><option value="accepted">Acceptée</option><option value="refused">Refusée</option><option value="in_progress">En cours</option><option value="completed">Terminée</option></select><button onclick="adminSetCollab(\''+x.id+'\',\''+x.user_id+'\')">Enregistrer</button></div>').join("")||"Aucune collaboration.";
+ const {data:tickets}=await sb.from("support_tickets").select("*").order("created_at",{ascending:false}).limit(50);
+ document.getElementById("adminTickets").innerHTML=(tickets||[]).map(x=>'<div class="member-item"><strong>'+safeText(x.subject)+'</strong><p>État : '+safeText(x.status)+'</p><select id="ticket-status-'+x.id+'"><option value="waiting">En attente</option><option value="in_progress">En cours</option><option value="resolved">Résolu</option></select><button onclick="adminSetTicket(\''+x.id+'\',\''+x.user_id+'\')">Enregistrer</button></div>').join("")||"Aucune demande.";
+ const {data:parts}=await sb.from("event_participants").select("event_id,user_id,created_at").order("created_at",{ascending:false}).limit(100);
+ document.getElementById("adminParticipants").innerHTML=(parts||[]).map(x=>'<div class="member-item"><small>Participation • '+safeText(x.event_id)+' • compte '+safeText(x.user_id)+'</small></div>').join("")||"Aucune participation.";
+}
+async function adminSetIdea(id){const status=document.getElementById("idea-status-"+id).value;const {data:idea}=await sb.from("ideas").select("user_id,title").eq("id",id).single();const {error}=await sb.from("ideas").update({status}).eq("id",id);if(!error&&idea)await sb.from("notifications").insert({user_id:idea.user_id,title:"Mise à jour de ton idée",message:"Ton idée « "+idea.title+" » est maintenant : "+status.replace("_"," ")+". "});alert(error?error.message:"Statut mis à jour.");loadAdminData();}
+async function adminSetCollab(id,userId){const status=document.getElementById("collab-status-"+id).value;const {error}=await sb.from("collaborations").update({status}).eq("id",id);if(!error)await sb.from("notifications").insert({user_id:userId,title:"Mise à jour de ta collaboration",message:status==="accepted"?"Ta proposition est acceptée ! Contacte Gabsboy sur Discord : gabsboy_officiel ou par e-mail : gabsboy.youtube.ytb@gmail.com.":"Le statut de ta proposition est maintenant : "+status.replace("_"," ")+". "});alert(error?error.message:"Collaboration mise à jour.");loadAdminData();}
+async function adminSetTicket(id,userId){const status=document.getElementById("ticket-status-"+id).value;const {error}=await sb.from("support_tickets").update({status}).eq("id",id);if(!error)await sb.from("notifications").insert({user_id:userId,title:"Mise à jour de ta demande d'aide",message:"Le statut de ta demande est maintenant : "+status.replace("_"," ")+". "});alert(error?error.message:"Demande mise à jour.");loadAdminData();}
+async function adminCreateEvent(){const title=document.getElementById("adminEventTitle").value.trim(),description=document.getElementById("adminEventDescription").value.trim();if(title.length<3){alert("Ajoute un titre.");return;}const {error}=await sb.from("events").insert({title,description,prize:document.getElementById("adminEventPrize").value.trim()||null,starts_at:document.getElementById("adminEventStart").value?new Date(document.getElementById("adminEventStart").value).toISOString():null,ends_at:document.getElementById("adminEventEnd").value?new Date(document.getElementById("adminEventEnd").value).toISOString():null,kind:document.getElementById("adminEventKind").value,status:"published"});alert(error?error.message:"Événement publié.");if(!error)loadEvents();}
+async function adminCreateNews(){const title=document.getElementById("adminNewsTitle").value.trim(),body=document.getElementById("adminNewsBody").value.trim();if(title.length<3||!body){alert("Complète le titre et le texte.");return;}const {error}=await sb.from("news").insert({title,body,published:true});alert(error?error.message:"Actualité publiée.");if(!error)loadNews();}
+function previewSiteAsAdmin(){launchPassed=true;finishCountdownLaunch();closeAdmin();openSite();}
+function closeAdmin(){document.getElementById("admin").classList.remove("open");document.getElementById("adminPassword").value="";}
 
 /* ETOILES */
 
@@ -1233,12 +1404,7 @@ closeVideo();
 /* PAGES */
 
 const pageNames=[
-"Accueil",
-"Mes vidéos",
-"Mes réseaux",
-"À propos",
-"Mon histoire",
-"Contact"
+"Accueil","Mes vidéos","Mes réseaux","À propos","Mon histoire","Contact","Espace membres"
 ];
 
 let currentPage=0;
@@ -1321,7 +1487,7 @@ if(!launchPassed){
 /* OUVERTURE */
 
 function openSite(){
-  if(!launchPassed)return;
+  if(!launchPassed && !isGabsHubAdmin)return;
   const intro=document.getElementById("intro");
   const laptop=document.querySelector(".laptop");
   const site=document.getElementById("site");
@@ -1380,39 +1546,11 @@ if(event.key==="Escape")closeSite();
 
 });
 
-/* ADMIN DEMO */
-
-document.addEventListener("keydown",function(event){
-
-if(event.ctrlKey&&event.shiftKey&&event.key.toLowerCase()==="a"){
-event.preventDefault();
-document.getElementById("admin").classList.add("open");
-}
-
-});
-
-function checkAdmin(){
-
-const password=document.getElementById("adminPassword").value;
-const message=document.getElementById("adminMessage");
-
-if(password==="GABSHUB-ADMIN"){
-message.textContent="Accès à la démonstration autorisé.";
-message.style.color="#69b6ff";
-}else{
-message.textContent="Mot de passe incorrect.";
-message.style.color="#ff6b6b";
-}
-
-}
-
-function closeAdmin(){
-document.getElementById("admin").classList.remove("open");
-document.getElementById("adminPassword").value="";
-document.getElementById("adminMessage").textContent="";
-}
+/* ADMIN DEMO REMOVED: secure server-side code validation */
 
 goPage(0);
+sb.auth.getSession().then(({data})=>{if(data.session)loadMemberArea();});
+sb.auth.onAuthStateChange((_event,session)=>{if(session)loadMemberArea();else if(document.getElementById("memberDashboard")){document.getElementById("memberDashboard").hidden=true;document.querySelector(".member-auth-grid").hidden=false;}});
 
 </script>
 
