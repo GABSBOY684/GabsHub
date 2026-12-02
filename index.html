@@ -790,7 +790,8 @@ right:12px;
 .member-item small{color:#8ba8c9}
 .member-item button{margin:5px 5px 0 0;padding:7px 10px;border:0;border-radius:8px;background:#167fe0;color:white;cursor:pointer}
 .member-toolbar button,.member-card button{cursor:pointer}
-.admin-launch{position:fixed;left:10px;bottom:9px;z-index:80;border:1px solid #28476b;background:#08152a;color:#8da9c9;border-radius:14px;padding:5px 9px;font-size:10px;opacity:.65}
+.admin-launch{position:fixed;left:10px;bottom:9px;z-index:1201;border:1px solid #28476b;background:#08152a;color:#8da9c9;border-radius:14px;padding:5px 9px;font-size:10px;opacity:.65}
+.admin{z-index:1300}
 .admin-launch:hover{opacity:1;color:white}
 .admin-box{max-height:90vh;overflow:auto}
 .admin-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
@@ -1465,7 +1466,9 @@ async function checkAdmin(){
  if(!isGabsHubAdmin){message.textContent="Accès administrateur non confirmé.";await sb.auth.signOut();return;}
  document.getElementById("adminPassword").value="";
  document.getElementById("adminDashboard").hidden=false;
+ document.getElementById("authGate").hidden=true;
  message.textContent="Connexion administrateur réussie.";
+ updateNavigationAccess();
  loadAdminData();
 }
 async function loadAdminData(){
