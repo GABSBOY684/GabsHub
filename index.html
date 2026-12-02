@@ -1311,19 +1311,18 @@ function showGateForm(which){
 function continueAsGuest(){
  document.getElementById("authGate").hidden=true;
  guestMode=true;
+ currentMember=null;
+ isGabsHubAdmin=false;
  updateNavigationAccess();
  const intro=document.getElementById("intro");
  const site=document.getElementById("site");
- // Après le choix invité, on entre directement dans le site : pas de seconde animation ordinateur.
- if(!launchPassed && !isGabsHubAdmin){
-  intro.style.display="flex";
-  return;
- }
- intro.style.display="none";
+ // L'invité passe d'abord par l'écran ordinateur ; le site s'ouvre uniquement au clic.
+ site.classList.remove("visible","closing");
+ intro.style.display="flex";
+ intro.style.opacity="1";
+ intro.style.transform="scale(1)";
  intro.classList.remove("opening","zooming");
  document.querySelector(".laptop").classList.remove("opened");
- site.classList.remove("closing");
- site.classList.add("visible");
  goPage(0);
 }
 function openAccountEntry(which){
@@ -1461,7 +1460,12 @@ async function loadMyCollabs(){const {data}=await sb.from("collaborations").sele
 async function submitTicket(){const subject=document.getElementById("ticketSubject").value.trim(),body=document.getElementById("ticketBody").value.trim();if(subject.length<3||body.length<5){memberMessage("Ajoute un sujet et explique ta demande.");return;}const {data,error}=await sb.from("support_tickets").insert({user_id:currentMember.id,subject}).select("id").single();if(error){memberMessage(error.message);return;}const {error:msgError}=await sb.from("support_messages").insert({ticket_id:data.id,sender_id:currentMember.id,body});memberMessage(msgError?msgError.message:"Demande envoyée. Tu peux suivre son état dans ton espace.",!msgError);loadMyTickets();}
 async function loadMyTickets(){const {data}=await sb.from("support_tickets").select("id,subject,status,created_at").order("created_at",{ascending:false});document.getElementById("myTickets").innerHTML=(data||[]).map(t=>'<div class="member-item"><strong>'+safeText(t.subject)+'</strong><p>Statut : '+safeText(t.status)+'</p></div>').join("")||"Aucune demande.";}
 /* ADMIN */
-function openAdmin(){document.getElementById("admin").classList.add("open");}
+function openAdmin(){
+ document.getElementById("adminDashboard").hidden=true;
+ document.getElementById("adminMessage").textContent="";
+ document.getElementById("adminPassword").value="";
+ document.getElementById("admin").classList.add("open");
+}
 async function checkAdmin(){
  const message=document.getElementById("adminMessage");
  const username=document.getElementById("adminUsername").value.trim();
@@ -1549,16 +1553,18 @@ async function previewSiteAsAdmin(){
  launchPassed=true;
  finishCountdownLaunch();
  closeAdmin();
- // La prévisualisation doit commencer comme pour un visiteur, sans session administrateur active.
+ // Prévisualisation visiteur : aucune session admin et aucun accès direct au contenu.
  await sb.auth.signOut();
  currentMember=null;
  isGabsHubAdmin=false;
  guestMode=true;
  document.getElementById("memberDashboard").hidden=true;
+ document.getElementById("adminDashboard").hidden=true;
  document.getElementById("authGate").hidden=false;
  showGateChoices();
+ document.getElementById("site").classList.remove("visible","closing");
+ document.getElementById("intro").style.display="none";
  updateNavigationAccess();
- openSite();
 }
 function closeAdmin(){document.getElementById("admin").classList.remove("open");document.getElementById("adminPassword").value="";}
 
@@ -1821,15 +1827,30 @@ if(event.key==="Escape")closeSite();
 let guestMode=true;
 goPage(0);
 updateNavigationAccess();
-sb.auth.getSession().then(({data})=>{
- if(data.session){document.getElementById("authGate").hidden=true;loadMemberArea();}
+// Une ancienne session administrateur ne doit jamais rouvrir le tableau de bord automatiquement.
+sb.auth.getSession().then(async ({data})=>{
+ const session=data.session;
+ if(session?.user?.app_metadata?.gabhub_admin===true){
+  await sb.auth.signOut();
+  currentMember=null;isGabsHubAdmin=false;guestMode=true;
+  document.getElementById("adminDashboard").hidden=true;
+  document.getElementById("adminMessage").textContent="";
+  document.getElementById("authGate").hidden=false;
+  updateNavigationAccess();
+ }else if(session){
+  document.getElementById("authGate").hidden=true;
+  await loadMemberArea();
+ }
 });
-sb.auth.onAuthStateChange((_event,session)=>{
+sb.auth.onAuthStateChange((event,session)=>{
+ if(event==="INITIAL_SESSION")return;
  if(session){loadMemberArea();}
  else{
   currentMember=null;isGabsHubAdmin=false;guestMode=true;
   const dashboard=document.getElementById("memberDashboard");
   if(dashboard)dashboard.hidden=true;
+  const adminDashboard=document.getElementById("adminDashboard");
+  if(adminDashboard)adminDashboard.hidden=true;
   updateNavigationAccess();
  }
 });
