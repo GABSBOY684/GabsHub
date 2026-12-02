@@ -1533,7 +1533,21 @@ async function adminConfirmDraw(drawId){
 
 async function adminCreateEvent(){const title=document.getElementById("adminEventTitle").value.trim(),description=document.getElementById("adminEventDescription").value.trim();if(title.length<3){alert("Ajoute un titre.");return;}const {error}=await sb.from("events").insert({title,description,prize:document.getElementById("adminEventPrize").value.trim()||null,starts_at:document.getElementById("adminEventStart").value?new Date(document.getElementById("adminEventStart").value).toISOString():null,ends_at:document.getElementById("adminEventEnd").value?new Date(document.getElementById("adminEventEnd").value).toISOString():null,kind:document.getElementById("adminEventKind").value,status:"published"});alert(error?error.message:"Événement publié.");if(!error)loadEvents();}
 async function adminCreateNews(){const title=document.getElementById("adminNewsTitle").value.trim(),body=document.getElementById("adminNewsBody").value.trim();if(title.length<3||!body){alert("Complète le titre et le texte.");return;}const {error}=await sb.from("news").insert({title,body,published:true});alert(error?error.message:"Actualité publiée.");if(!error)loadNews();}
-function previewSiteAsAdmin(){launchPassed=true;finishCountdownLaunch();closeAdmin();openSite();}
+async function previewSiteAsAdmin(){
+ launchPassed=true;
+ finishCountdownLaunch();
+ closeAdmin();
+ // La prévisualisation doit commencer comme pour un visiteur, sans session administrateur active.
+ await sb.auth.signOut();
+ currentMember=null;
+ isGabsHubAdmin=false;
+ guestMode=true;
+ document.getElementById("memberDashboard").hidden=true;
+ document.getElementById("authGate").hidden=false;
+ showGateChoices();
+ updateNavigationAccess();
+ openSite();
+}
 function closeAdmin(){document.getElementById("admin").classList.remove("open");document.getElementById("adminPassword").value="";}
 
 /* ETOILES */
