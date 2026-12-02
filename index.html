@@ -800,6 +800,27 @@ right:12px;
 .admin-tools button{margin:4px;padding:8px 10px}
 @media(max-width:700px){.member-panel{margin-bottom:100px}.member-card{padding:15px}.admin-launch{bottom:4px;left:5px}}
 
+
+/* EDITION DES FETES GABSHUB — dates automatiques, heure de Paris */
+#holiday-effects{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden;display:none}
+#holiday-effects.active{display:block}
+#holiday-garland{position:absolute;top:0;left:0;width:100%;height:92px;filter:drop-shadow(0 0 8px #8acbff)}
+#holiday-garland .wire{position:absolute;top:-35px;left:-2%;width:104%;height:85px;border-bottom:2px solid #9bb9d8;border-radius:0 0 50% 50%}
+#holiday-garland .bulb{position:absolute;top:var(--top);left:var(--left);width:9px;height:13px;border-radius:50% 50% 45% 45%;background:var(--bulb);box-shadow:0 0 7px 3px var(--bulb);animation:holidayGlow 1.8s ease-in-out infinite alternate;animation-delay:var(--delay)}
+@keyframes holidayGlow{from{opacity:.55;filter:brightness(.8)}to{opacity:1;filter:brightness(1.45)}}
+.holiday-flake{position:absolute;top:-18px;left:var(--left);width:var(--size);height:var(--size);border-radius:50%;background:#eaf6ff;opacity:var(--opacity);box-shadow:0 0 7px #b8dcff;animation:holidayFall var(--duration) linear var(--delay) infinite}
+@keyframes holidayFall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+#newyear-countdown{display:none;position:fixed;z-index:45;top:105px;left:50%;transform:translateX(-50%);width:min(440px,calc(100vw - 28px));padding:15px 20px;text-align:center;border:1px solid #4d9fff;border-radius:16px;background:rgba(3,12,30,.88);box-shadow:0 0 25px #168aff45;backdrop-filter:blur(8px);pointer-events:none}
+#newyear-countdown.active{display:block}
+#newyear-countdown h2{font-size:17px;color:#b9dcff;margin-bottom:8px}
+#newyear-time{font-size:clamp(22px,5vw,34px);font-weight:800;letter-spacing:2px;color:white;text-shadow:0 0 14px #2494ff}
+#newyear-message{display:none;position:fixed;z-index:46;top:24%;left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 30px));text-align:center;padding:20px;border:1px solid #7ec5ff;border-radius:18px;background:rgba(3,12,30,.86);box-shadow:0 0 35px #2494ff70;color:white;font-size:clamp(24px,5vw,42px);font-weight:900;pointer-events:none}
+#newyear-message.active{display:block;animation:newYearPop .7s ease-out}
+@keyframes newYearPop{from{opacity:0;transform:translateX(-50%) scale(.65)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+.newyear-confetti{position:fixed;top:-18px;left:var(--left);width:var(--width);height:var(--height);background:var(--confetti);opacity:.95;z-index:44;pointer-events:none;animation:confettiDrop var(--duration) ease-in var(--delay) forwards}
+@keyframes confettiDrop{to{transform:translate3d(var(--drift),110vh,0) rotate(var(--spin));opacity:.9}}
+@media(prefers-reduced-motion:reduce){.holiday-flake,.holiday-garland .bulb,.newyear-confetti{animation:none!important}}
+
 </style>
 </head>
 
@@ -807,6 +828,9 @@ right:12px;
 
 <div id="stars"></div>
 <div id="stars2"></div>
+<div id="holiday-effects" aria-hidden="true"><div id="holiday-garland"><div class="wire"></div></div></div>
+<div id="newyear-countdown" aria-live="polite"><h2>PLUS QUE QUELQUES INSTANTS AVANT 2027</h2><div id="newyear-time">00 j 00 h 00 m 00 s</div></div>
+<div id="newyear-message" aria-live="polite">🎉 BONNE ANNÉE 2027 ! 🎉</div>
 
 <div class="glow" style="top:-100px;left:-100px"></div>
 <div class="glow" style="bottom:-100px;right:-100px"></div>
@@ -868,7 +892,7 @@ right:12px;
       </div>
       <div id="launch-countdown" class="launch-countdown" aria-live="polite">
         <div class="launch-label">OUVERTURE OFFICIELLE</div>
-        <div class="launch-date">12 DÉCEMBRE 2026 · 18 H 00</div>
+        <div class="launch-date">25 DÉCEMBRE 2026 · 00 H 00</div>
         <div class="countdown-grid">
           <div class="countdown-unit"><strong id="count-days">00</strong><span>JOURS</span></div>
           <div class="countdown-unit"><strong id="count-hours">00</strong><span>HEURES</span></div>
@@ -1860,6 +1884,92 @@ sb.auth.onAuthStateChange((event,session)=>{
   updateNavigationAccess();
  }
 });
+
+
+/* CALENDRIER AUTOMATIQUE NOEL ET NOUVEL AN — HEURE DE PARIS */
+(function(){
+ const holidayStart=new Date('2026-12-25T00:00:00+01:00').getTime();
+ const holidayEnd=new Date('2026-12-31T00:00:00+01:00').getTime();
+ const newYearStart=new Date('2027-01-01T00:00:00+01:00').getTime();
+ const effects=document.getElementById('holiday-effects');
+ const countdown=document.getElementById('newyear-countdown');
+ const timer=document.getElementById('newyear-time');
+ const message=document.getElementById('newyear-message');
+ const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function addChristmasDecor(){
+   if(effects.dataset.ready)return;
+   effects.dataset.ready='1';
+   const garland=document.getElementById('holiday-garland');
+   const bulbColors=['#d9efff','#68b7ff','#ffffff','#a6d9ff'];
+   for(let i=0;i<30;i++){
+     const bulb=document.createElement('i');bulb.className='bulb';
+     bulb.style.setProperty('--left',(2+i*3.3)+'%');
+     bulb.style.setProperty('--top',(25+Math.sin(i*.48)*23)+'px');
+     bulb.style.setProperty('--bulb',bulbColors[i%bulbColors.length]);
+     bulb.style.setProperty('--delay',(-i*.13)+'s');
+     garland.appendChild(bulb);
+   }
+   if(!reduceMotion){
+     for(let i=0;i<65;i++){
+       const flake=document.createElement('i');flake.className='holiday-flake';
+       flake.style.setProperty('--left',(Math.random()*100)+'%');
+       flake.style.setProperty('--size',(3+Math.random()*5)+'px');
+       flake.style.setProperty('--opacity',(0.35+Math.random()*.6).toFixed(2));
+       flake.style.setProperty('--duration',(7+Math.random()*11)+'s');
+       flake.style.setProperty('--delay',(-Math.random()*18)+'s');
+       flake.style.setProperty('--drift',(-45+Math.random()*90)+'px');
+       effects.appendChild(flake);
+     }
+   }
+ }
+ function updateHolidaySchedule(){
+   const now=Date.now();
+   if(now>=holidayStart&&now<holidayEnd){
+     addChristmasDecor();effects.classList.add('active');
+   }else{
+     effects.classList.remove('active');
+   }
+   if(now>=holidayEnd&&now<newYearStart){
+     countdown.classList.add('active');
+     const left=newYearStart-now;
+     const days=Math.floor(left/86400000);
+     const hours=Math.floor((left%86400000)/3600000);
+     const minutes=Math.floor((left%3600000)/60000);
+     const seconds=Math.floor((left%60000)/1000);
+     timer.textContent=String(days).padStart(2,'0')+' j '+String(hours).padStart(2,'0')+' h '+String(minutes).padStart(2,'0')+' m '+String(seconds).padStart(2,'0')+' s';
+   }else{
+     countdown.classList.remove('active');
+   }
+   if(now>=newYearStart){
+     countdown.classList.remove('active');
+     try{
+       if(!localStorage.getItem('gabshub-newyear-2027-shown')){
+         localStorage.setItem('gabshub-newyear-2027-shown','1');
+         message.classList.add('active');
+         if(!reduceMotion){
+           const colors=['#ffffff','#2494ff','#8bd2ff','#f4d36b','#b9a2ff'];
+           for(let i=0;i<150;i++){
+             const piece=document.createElement('i');piece.className='newyear-confetti';
+             piece.style.setProperty('--left',(Math.random()*100)+'vw');
+             piece.style.setProperty('--width',(4+Math.random()*7)+'px');
+             piece.style.setProperty('--height',(7+Math.random()*10)+'px');
+             piece.style.setProperty('--confetti',colors[i%colors.length]);
+             piece.style.setProperty('--duration',(3+Math.random()*4)+'s');
+             piece.style.setProperty('--delay',(Math.random()*.8)+'s');
+             piece.style.setProperty('--drift',(-100+Math.random()*200)+'px');
+             piece.style.setProperty('--spin',(360+Math.random()*900)+'deg');
+             document.body.appendChild(piece);
+             setTimeout(()=>piece.remove(),8500);
+           }
+         }
+         setTimeout(()=>message.classList.remove('active'),12000);
+       }
+     }catch(e){message.classList.add('active');setTimeout(()=>message.classList.remove('active'),12000);}
+   }
+ }
+ updateHolidaySchedule();
+ setInterval(updateHolidaySchedule,1000);
+})();
 
 </script>
 
