@@ -815,7 +815,7 @@ right:12px;
 <img class="signature" src="signature gab.png" alt="Signature GABSBOY">
 
 <!-- CONNEXION / INSCRIPTION / INVITÉ -->
-<div class="auth-gate" id="authGate">
+<div class="auth-gate" id="authGate" hidden>
   <div class="auth-gate-card">
     <div class="auth-gate-logo">GABSHUB</div>
     <h1 style="font-size:25px;margin:10px 0">Bienvenue sur GabsHub</h1>
@@ -1750,6 +1750,12 @@ function finishCountdownLaunch(){
   launchIntro.classList.add('launched');
   introMessage.textContent='Clique sur l’ordinateur pour entrer';
   document.querySelector('.intro-subtitle').style.marginBottom='35px';
+  // Le choix connexion / inscription / invité apparaît seulement après le compte à rebours.
+  if(!currentMember && !isGabsHubAdmin){
+    const gate=document.getElementById('authGate');
+    gate.hidden=false;
+    showGateChoices();
+  }
 }
 if(!launchPassed){
   launchLaptop.classList.add('opened','prelaunch');
@@ -1835,7 +1841,7 @@ sb.auth.getSession().then(async ({data})=>{
   currentMember=null;isGabsHubAdmin=false;guestMode=true;
   document.getElementById("adminDashboard").hidden=true;
   document.getElementById("adminMessage").textContent="";
-  document.getElementById("authGate").hidden=false;
+  document.getElementById("authGate").hidden=!launchPassed;
   updateNavigationAccess();
  }else if(session){
   document.getElementById("authGate").hidden=true;
