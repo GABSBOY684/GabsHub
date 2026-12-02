@@ -1173,9 +1173,10 @@ right:12px;
 <div class="admin" id="admin">
   <div class="admin-box">
     <h2>GabsHub – Administration</h2>
-    <p>Connecte-toi à ton compte membre, puis saisis le code secret.</p>
-    <input type="password" id="adminPassword" placeholder="Code secret administrateur" autocomplete="off">
-    <button onclick="checkAdmin()">Vérifier le code</button>
+    <p>Accès réservé à l'administrateur — aucun compte membre nécessaire.</p>
+    <input type="text" id="adminUsername" placeholder="Identifiant administrateur" autocomplete="username">
+    <input type="password" id="adminPassword" placeholder="Code secret administrateur" autocomplete="current-password">
+    <button onclick="checkAdmin()">Se connecter</button>
     <p class="admin-message" id="adminMessage" aria-live="polite"></p>
     <div id="adminDashboard" hidden>
       <h3>Tableau de bord</h3>
@@ -1274,16 +1275,23 @@ async function loadMyTickets(){const {data}=await sb.from("support_tickets").sel
 /* ADMIN */
 function openAdmin(){document.getElementById("admin").classList.add("open");}
 async function checkAdmin(){
- const message=document.getElementById("adminMessage"),code=document.getElementById("adminPassword").value;
- const {data:{session}}=await sb.auth.getSession();
- if(!session){message.textContent="Connecte-toi d'abord dans l'espace membres.";return;}
- const {data,error}=await sb.functions.invoke("gabhub-admin-login",{body:{code}});
+ const message=document.getElementById("adminMessage");
+ const username=document.getElementById("adminUsername").value.trim();
+ const code=document.getElementById("adminPassword").value;
+ if(!username||!code){message.textContent="Saisis ton identifiant et ton code secret.";return;}
+ message.textContent="Vérification sécurisée…";
+ const {data,error}=await sb.functions.invoke("gabhub-admin-login",{body:{username,code}});
  if(error){message.textContent=error.message||"Vérification impossible.";return;}
  if(data?.error){message.textContent=data.error;return;}
- message.textContent="Code accepté. Actualisation de la session…";
- await sb.auth.refreshSession();const {data:{user}}=await sb.auth.getUser();isGabsHubAdmin=user?.app_metadata?.gabhub_admin===true;
- if(!isGabsHubAdmin){message.textContent="La session administrateur n'a pas été activée.";return;}
- document.getElementById("adminPassword").value="";document.getElementById("adminDashboard").hidden=false;message.textContent="Accès administrateur confirmé.";loadAdminData();
+ if(!data?.token_hash){message.textContent="Connexion sécurisée indisponible.";return;}
+ const {data:authData,error:authError}=await sb.auth.verifyOtp({token_hash:data.token_hash,type:"magiclink"});
+ if(authError){message.textContent="La session administrateur n'a pas pu être ouverte. Réessaie.";return;}
+ isGabsHubAdmin=authData.user?.app_metadata?.gabhub_admin===true;
+ if(!isGabsHubAdmin){message.textContent="Accès administrateur non confirmé.";await sb.auth.signOut();return;}
+ document.getElementById("adminPassword").value="";
+ document.getElementById("adminDashboard").hidden=false;
+ message.textContent="Connexion administrateur réussie.";
+ loadAdminData();
 }
 async function loadAdminData(){
  const {data:ideas}=await sb.from("ideas").select("*").order("created_at",{ascending:false}).limit(50);
