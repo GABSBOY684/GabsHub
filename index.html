@@ -1312,7 +1312,19 @@ function continueAsGuest(){
  document.getElementById("authGate").hidden=true;
  guestMode=true;
  updateNavigationAccess();
- document.getElementById("intro").style.display="flex";
+ const intro=document.getElementById("intro");
+ const site=document.getElementById("site");
+ // Après le choix invité, on entre directement dans le site : pas de seconde animation ordinateur.
+ if(!launchPassed && !isGabsHubAdmin){
+  intro.style.display="flex";
+  return;
+ }
+ intro.style.display="none";
+ intro.classList.remove("opening","zooming");
+ document.querySelector(".laptop").classList.remove("opened");
+ site.classList.remove("closing");
+ site.classList.add("visible");
+ goPage(0);
 }
 function openAccountEntry(which){
  if(currentMember){goPage(7);return;}
