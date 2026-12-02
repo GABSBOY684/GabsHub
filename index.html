@@ -807,11 +807,8 @@ right:12px;
 #holiday-garland{position:absolute;top:0;left:0;width:100%;height:92px;filter:drop-shadow(0 0 8px #8acbff)}
 #holiday-garland .wire{position:absolute;top:-35px;left:-2%;width:104%;height:85px;border-bottom:2px solid #9bb9d8;border-radius:0 0 50% 50%}
 #holiday-tree{position:absolute;right:clamp(14px,4vw,60px);bottom:18px;width:clamp(112px,15vw,166px);height:clamp(172px,25vw,245px);z-index:12;filter:drop-shadow(0 0 15px #45aaff70);opacity:1}
+#holiday-tree .tree-foliage{position:absolute;z-index:2;left:0;top:8%;width:100%;height:83%;overflow:visible;filter:drop-shadow(0 3px 3px #001d13)}
 #holiday-tree .tree-star{position:absolute;z-index:8;top:0;left:50%;transform:translateX(-50%);color:#ffe99a;font-size:clamp(24px,3.4vw,34px);line-height:1;text-shadow:0 0 8px #ffe99a,0 0 18px #ffcf52,0 0 28px #ffcf52}
-#holiday-tree .tree-layer{position:absolute;left:50%;transform:translateX(-50%);width:100%;height:43%;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(110deg,#075b43 0%,#0b9b68 48%,#064b3c 100%);filter:drop-shadow(0 3px 2px #032c2b)}
-#holiday-tree .layer-one{top:15%;width:58%;height:35%}
-#holiday-tree .layer-two{top:32%;width:78%;height:39%;background:linear-gradient(110deg,#075b43 0%,#0aa16d 48%,#064b3c 100%)}
-#holiday-tree .layer-three{top:49%;width:100%;height:43%;background:linear-gradient(110deg,#064b3c 0%,#087b58 48%,#043e35 100%)}
 #holiday-tree .tree-trunk{position:absolute;z-index:1;bottom:0;left:43%;width:14%;height:17%;background:linear-gradient(90deg,#70401f,#b8793e,#70401f);border-radius:2px}
 #holiday-tree .tree-light{position:absolute;z-index:6;width:8px;height:8px;border-radius:50%;background:var(--light);box-shadow:0 0 9px 3px var(--light);animation:holidayGlow 1.7s ease-in-out infinite alternate;animation-delay:var(--delay)}
 #holiday-tree .light-a{top:39%;left:40%;--light:#8bd2ff;--delay:-.2s}
@@ -845,7 +842,7 @@ right:12px;
 
 <div id="stars"></div>
 <div id="stars2"></div>
-<div id="holiday-effects" aria-hidden="true"><div id="holiday-garland"><div class="wire"></div></div><div id="holiday-tree"><span class="tree-star">★</span><i class="tree-layer layer-one"></i><i class="tree-layer layer-two"></i><i class="tree-layer layer-three"></i><i class="tree-light light-a"></i><i class="tree-light light-b"></i><i class="tree-light light-c"></i><i class="tree-light light-d"></i><i class="tree-light light-e"></i><i class="tree-trunk"></i><i class="tree-gift gift-one"></i><i class="tree-gift gift-two"></i></div></div>
+<div id="holiday-effects" aria-hidden="true"><div id="holiday-garland"><div class="wire"></div></div><div id="holiday-tree"><span class="tree-star">★</span><svg class="tree-foliage" viewBox="0 0 200 250" aria-hidden="true"><defs><linearGradient id="firGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35bd78"/><stop offset=".48" stop-color="#087b4b"/><stop offset="1" stop-color="#03452f"/></linearGradient><linearGradient id="firEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62d995"/><stop offset="1" stop-color="#07583b"/></linearGradient></defs><path d="M100 8 L82 48 91 44 66 83 79 77 48 121 66 115 30 166 75 153 68 191 100 177 132 191 125 153 170 166 134 115 152 121 121 77 134 83 109 44 118 48Z" fill="url(#firGreen)" stroke="#65d99a" stroke-width="3" stroke-linejoin="round"/><path d="M100 15 L100 177 M100 54 L73 83 M100 82 L59 124 M100 112 L42 163 M100 54 L127 83 M100 82 L141 124 M100 112 L158 163" fill="none" stroke="#9af0b7" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M100 24 L86 48 100 43 114 48Z M100 57 L74 86 100 78 126 86Z M100 91 L55 128 100 119 145 128Z M100 127 L37 164 100 151 163 164Z" fill="url(#firEdge)" opacity=".8"/></svg><i class="tree-light light-a"></i><i class="tree-light light-b"></i><i class="tree-light light-c"></i><i class="tree-light light-d"></i><i class="tree-light light-e"></i><i class="tree-trunk"></i><i class="tree-gift gift-one"></i><i class="tree-gift gift-two"></i></div></div>
 <div id="newyear-countdown" aria-live="polite"><h2>PLUS QUE QUELQUES INSTANTS AVANT 2027</h2><div id="newyear-time">00 j 00 h 00 m 00 s</div></div>
 <div id="newyear-message" aria-live="polite">🎉 BONNE ANNÉE 2027 ! 🎉</div>
 
